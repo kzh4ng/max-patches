@@ -8,10 +8,10 @@ soft(y) {
     return z;
 }
 // one value per character: sunset, night, desert, ocean; c sweeps smoothly
-world(c, s, n, d, o) {
-    v = xfade(s, n, clamp(c, 0, 1));
-    v = xfade(v, d, clamp(c - 1, 0, 1));
-    return xfade(v, o, clamp(c - 2, 0, 1));
+world(sel, va, vb, vc, vd) {
+    v = xfade(va, vb, clamp(sel, 0, 1));
+    v = xfade(v, vc, clamp(sel - 1, 0, 1));
+    return xfade(v, vd, clamp(sel - 2, 0, 1));
 }
 
 Param pre(0.2, min=0, max=1);
@@ -44,11 +44,11 @@ Data gstart(8), gage(8), glen(8), grate(8), gpan(8);
 
 History wpos(0), lfo1(0), lfo2(0), wobble(0);
 History lp1(0), lp2(0), lp3(0), lp4(0), lp5(0), lp6(0), lp7(0), lp8(0);
-History sm_morph(0), inf(0), sm_char(0), sm_drift(0.25), sm_tone(0.5), sm_haze(0), sm_decay(0.6);
+History sm_morph(0), infamt(0), sm_char(0), sm_drift(0.25), sm_tone(0.5), sm_haze(0), sm_decay(0.6);
 History env(0), tl(0), tr(0), hl(0), hr(0), frz(0), sm_pre(0.2), sm_wet(0.4);
 
 frz = frz + 0.002 * (freeze - frz);
-inf = inf + 0.002 * (infinite - inf);
+infamt = infamt + 0.002 * (infinite - infamt);
 sm_morph = sm_morph + 0.0005 * (morph - sm_morph);
 m = sm_morph;
 sm_pre = sm_pre + 0.0005 * (xfade(pre, bpre, m) - sm_pre);
@@ -90,10 +90,10 @@ for (i = 0; i < 8; i += 1) {
     glength = peek(glen, i);
     if (age >= glength && i < nact) {
         glength = floor(gsec * samplerate * (1 + 0.5 * noise()));
-        r = 1;
-        if (noise() * 0.5 + 0.5 < chance) { r = gpitch; }
+        ratio = 1;
+        if (noise() * 0.5 + 0.5 < chance) { ratio = gpitch; }
         poke(glen, glength, i);
-        poke(grate, r, i);
+        poke(grate, ratio, i);
         poke(gstart, floor((noise() * 0.5 + 0.5) * (span - 1)), i);
         poke(gpan, noise() * 0.5 + 0.5, i);
         age = 0;
@@ -155,7 +155,7 @@ s7 = d7.read(t7 + m1, interp="linear");
 s8 = d8.read(t8 + m2, interp="linear");
 
 // Damping (opened up while frozen so the tail does not fade)
-hold = max(frz, inf);
+hold = max(frz, infamt);
 c = xfade(damp, 1, hold);
 lp1 = lp1 + c * (s1 - lp1); lp2 = lp2 + c * (s2 - lp2);
 lp3 = lp3 + c * (s3 - lp3); lp4 = lp4 + c * (s4 - lp4);
@@ -179,23 +179,23 @@ a5 = q5 + q6; a6 = q5 - q6; a7 = q7 + q8; a8 = q7 - q8;
 b1 = a1 + a3; b2 = a2 + a4; b3 = a1 - a3; b4 = a2 - a4;
 b5 = a5 + a7; b6 = a6 + a8; b7 = a5 - a7; b8 = a6 - a8;
 h = 0.35355339;
-feed = 0.5 * (1 - frz) * (1 - 0.6 * inf);
+feed = 0.5 * (1 - frz) * (1 - 0.6 * infamt);
 y = (b1 + b5) * h + pl * feed;
-d1.write(fixdenorm(xfade(y, soft(y), inf)));
+d1.write(fixdenorm(xfade(y, soft(y), infamt)));
 y = (b2 + b6) * h + pr * feed;
-d2.write(fixdenorm(xfade(y, soft(y), inf)));
+d2.write(fixdenorm(xfade(y, soft(y), infamt)));
 y = (b3 + b7) * h + pl * feed;
-d3.write(fixdenorm(xfade(y, soft(y), inf)));
+d3.write(fixdenorm(xfade(y, soft(y), infamt)));
 y = (b4 + b8) * h + pr * feed;
-d4.write(fixdenorm(xfade(y, soft(y), inf)));
+d4.write(fixdenorm(xfade(y, soft(y), infamt)));
 y = (b1 - b5) * h - pl * feed;
-d5.write(fixdenorm(xfade(y, soft(y), inf)));
+d5.write(fixdenorm(xfade(y, soft(y), infamt)));
 y = (b2 - b6) * h - pr * feed;
-d6.write(fixdenorm(xfade(y, soft(y), inf)));
+d6.write(fixdenorm(xfade(y, soft(y), infamt)));
 y = (b3 - b7) * h + pl * feed;
-d7.write(fixdenorm(xfade(y, soft(y), inf)));
+d7.write(fixdenorm(xfade(y, soft(y), infamt)));
 y = (b4 - b8) * h + pr * feed;
-d8.write(fixdenorm(xfade(y, soft(y), inf)));
+d8.write(fixdenorm(xfade(y, soft(y), infamt)));
 
 wl = (s1 + s3 + s5 + s7) * 0.5 + pl * early;
 wr = (s2 + s4 + s6 + s8) * 0.5 + pr * early;
