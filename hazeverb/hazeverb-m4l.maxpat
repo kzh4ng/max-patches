@@ -12,7 +12,7 @@
   "rect": [
    60,
    90,
-   1360,
+   1440,
    760
   ],
   "boxes": [
@@ -1179,7 +1179,7 @@
      "id": "ghead",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       38,
       440,
       22
@@ -1196,7 +1196,7 @@
      "id": "g_pre",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       68,
       440,
       22
@@ -1213,7 +1213,7 @@
      "id": "g_decay",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       96,
       440,
       22
@@ -1230,7 +1230,7 @@
      "id": "g_drift",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       124,
       440,
       22
@@ -1247,7 +1247,7 @@
      "id": "g_tone",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       152,
       440,
       40
@@ -1264,7 +1264,7 @@
      "id": "g_haze",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       198,
       440,
       40
@@ -1281,7 +1281,7 @@
      "id": "g_wet",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       244,
       440,
       22
@@ -1298,7 +1298,7 @@
      "id": "g_character",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       272,
       440,
       40
@@ -1315,7 +1315,7 @@
      "id": "g_freeze",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       318,
       440,
       22
@@ -1332,7 +1332,7 @@
      "id": "g_infinite",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       346,
       440,
       40
@@ -1349,7 +1349,7 @@
      "id": "g_hazefreeze",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       392,
       440,
       40
@@ -1366,7 +1366,7 @@
      "id": "g_morph",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       438,
       440,
       40
@@ -1383,7 +1383,7 @@
      "id": "g_mono",
      "maxclass": "comment",
      "patching_rect": [
-      880,
+      970,
       484,
       440,
       22
