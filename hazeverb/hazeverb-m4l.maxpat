@@ -12,8 +12,8 @@
   "rect": [
    60,
    90,
-   1000,
-   620
+   1360,
+   760
   ],
   "boxes": [
    {
@@ -37,7 +37,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       20,
-      240,
+      330,
       130,
       22
      ],
@@ -56,7 +56,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       20,
-      50,
+      140,
       50,
       48
      ],
@@ -81,7 +81,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "pre"
+     "varname": "pre",
+     "annotation_name": "pre",
+     "annotation": "Gap between your note and the reverb, 0 to 250 ms."
     }
    },
    {
@@ -90,7 +92,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       20,
-      130,
+      220,
       68,
       22
      ],
@@ -108,7 +110,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       90,
-      50,
+      140,
       50,
       48
      ],
@@ -133,7 +135,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "decay"
+     "varname": "decay",
+     "annotation_name": "decay",
+     "annotation": "How long the reverb lasts, about 0.4 to 40 s."
     }
    },
    {
@@ -142,7 +146,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       90,
-      130,
+      220,
       68,
       22
      ],
@@ -160,7 +164,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       160,
-      50,
+      140,
       50,
       48
      ],
@@ -185,7 +189,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "drift"
+     "varname": "drift",
+     "annotation_name": "drift",
+     "annotation": "Tape-like pitch wobble in the tail."
     }
    },
    {
@@ -194,7 +200,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       160,
-      130,
+      220,
       68,
       22
      ],
@@ -212,7 +218,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       230,
-      50,
+      140,
       50,
       48
      ],
@@ -237,7 +243,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "tone"
+     "varname": "tone",
+     "annotation_name": "tone",
+     "annotation": "Centre is neutral. Left: fading notes get quieter and darker. Right: trims low frequencies."
     }
    },
    {
@@ -246,7 +254,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       230,
-      130,
+      220,
       68,
       22
      ],
@@ -264,7 +272,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       300,
-      50,
+      140,
       50,
       48
      ],
@@ -289,7 +297,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "haze"
+     "varname": "haze",
+     "annotation_name": "haze",
+     "annotation": "Granular layer. Low adds a few grains, maximum feeds the reverb grains only."
     }
    },
    {
@@ -298,7 +308,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       300,
-      130,
+      220,
       68,
       22
      ],
@@ -316,7 +326,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       370,
-      50,
+      140,
       50,
       48
      ],
@@ -341,7 +351,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "wet"
+     "varname": "wet",
+     "annotation_name": "wet",
+     "annotation": "Dry/wet balance. Maximum is reverb only."
     }
    },
    {
@@ -350,7 +362,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       370,
-      130,
+      220,
       68,
       22
      ],
@@ -368,7 +380,7 @@
      "maxclass": "live.tab",
      "patching_rect": [
       460,
-      55,
+      145,
       240,
       22
      ],
@@ -399,7 +411,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "character"
+     "varname": "character",
+     "annotation_name": "character",
+     "annotation": "sunset: soft, glowing. night: deep, overlapping. desert: immediate, short grains. ocean: broad, fluid."
     }
    },
    {
@@ -408,7 +422,7 @@
      "maxclass": "live.text",
      "patching_rect": [
       460,
-      95,
+      185,
       115,
       22
      ],
@@ -437,7 +451,9 @@
      },
      "parameter_enable": 1,
      "varname": "freeze",
-     "texton": "freeze tail"
+     "texton": "freeze tail",
+     "annotation_name": "freeze",
+     "annotation": "freeze tail: holds the current reverb and takes no new input."
     }
    },
    {
@@ -446,7 +462,7 @@
      "maxclass": "live.text",
      "patching_rect": [
       585,
-      95,
+      185,
       115,
       22
      ],
@@ -475,7 +491,9 @@
      },
      "parameter_enable": 1,
      "varname": "hazefreeze",
-     "texton": "freeze grains"
+     "texton": "freeze grains",
+     "annotation_name": "hazefreeze",
+     "annotation": "freeze grains: holds what the grains remember while you keep playing."
     }
    },
    {
@@ -484,7 +502,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       460,
-      170,
+      260,
       128,
       22
      ],
@@ -502,7 +520,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       590,
-      170,
+      260,
       128,
       22
      ],
@@ -520,7 +538,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       720,
-      170,
+      260,
       128,
       22
      ],
@@ -538,7 +556,7 @@
      "maxclass": "live.text",
      "patching_rect": [
       710,
-      95,
+      185,
       115,
       22
      ],
@@ -567,7 +585,9 @@
      },
      "parameter_enable": 1,
      "varname": "infinite",
-     "texton": "infinite decay"
+     "texton": "infinite decay",
+     "annotation_name": "infinite",
+     "annotation": "infinite decay: the tail never fades and new notes stack on it."
     }
    },
    {
@@ -576,7 +596,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       710,
-      205,
+      295,
       110,
       22
      ],
@@ -594,7 +614,7 @@
      "maxclass": "live.text",
      "patching_rect": [
       835,
-      130,
+      220,
       115,
       22
      ],
@@ -623,7 +643,9 @@
      },
      "parameter_enable": 1,
      "varname": "mono",
-     "texton": "mono input"
+     "texton": "mono input",
+     "annotation_name": "mono",
+     "annotation": "mono input: feeds both sides from the left input."
     }
    },
    {
@@ -632,7 +654,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       835,
-      205,
+      295,
       110,
       22
      ],
@@ -650,7 +672,7 @@
      "maxclass": "comment",
      "patching_rect": [
       20,
-      330,
+      420,
       700,
       22
      ],
@@ -665,7 +687,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       20,
-      360,
+      450,
       50,
       48
      ],
@@ -690,7 +712,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bpre"
+     "varname": "bpre",
+     "annotation_name": "bpre",
+     "annotation": "Preset B. Gap between your note and the reverb, 0 to 250 ms."
     }
    },
    {
@@ -699,7 +723,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       20,
-      440,
+      530,
       68,
       22
      ],
@@ -717,7 +741,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       90,
-      360,
+      450,
       50,
       48
      ],
@@ -742,7 +766,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bdecay"
+     "varname": "bdecay",
+     "annotation_name": "bdecay",
+     "annotation": "Preset B. How long the reverb lasts, about 0.4 to 40 s."
     }
    },
    {
@@ -751,7 +777,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       90,
-      440,
+      530,
       68,
       22
      ],
@@ -769,7 +795,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       160,
-      360,
+      450,
       50,
       48
      ],
@@ -794,7 +820,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bdrift"
+     "varname": "bdrift",
+     "annotation_name": "bdrift",
+     "annotation": "Preset B. Tape-like pitch wobble in the tail."
     }
    },
    {
@@ -803,7 +831,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       160,
-      440,
+      530,
       68,
       22
      ],
@@ -821,7 +849,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       230,
-      360,
+      450,
       50,
       48
      ],
@@ -846,7 +874,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "btone"
+     "varname": "btone",
+     "annotation_name": "btone",
+     "annotation": "Preset B. Centre is neutral. Left: fading notes get quieter and darker. Right: trims low frequencies."
     }
    },
    {
@@ -855,7 +885,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       230,
-      440,
+      530,
       68,
       22
      ],
@@ -873,7 +903,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       300,
-      360,
+      450,
       50,
       48
      ],
@@ -898,7 +928,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bhaze"
+     "varname": "bhaze",
+     "annotation_name": "bhaze",
+     "annotation": "Preset B. Granular layer. Low adds a few grains, maximum feeds the reverb grains only."
     }
    },
    {
@@ -907,7 +939,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       300,
-      440,
+      530,
       68,
       22
      ],
@@ -925,7 +957,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       370,
-      360,
+      450,
       50,
       48
      ],
@@ -950,7 +982,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bwet"
+     "varname": "bwet",
+     "annotation_name": "bwet",
+     "annotation": "Preset B. Dry/wet balance. Maximum is reverb only."
     }
    },
    {
@@ -959,7 +993,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       370,
-      440,
+      530,
       68,
       22
      ],
@@ -977,7 +1011,7 @@
      "maxclass": "live.dial",
      "patching_rect": [
       440,
-      360,
+      450,
       50,
       48
      ],
@@ -1002,7 +1036,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "morph"
+     "varname": "morph",
+     "annotation_name": "morph",
+     "annotation": "Blends preset A (top controls) into preset B (lower row). CC 11 moves it in the standalone patch."
     }
    },
    {
@@ -1011,7 +1047,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       440,
-      440,
+      530,
       68,
       22
      ],
@@ -1029,7 +1065,7 @@
      "maxclass": "live.tab",
      "patching_rect": [
       530,
-      370,
+      460,
       240,
       22
      ],
@@ -1060,7 +1096,9 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bcharacter"
+     "varname": "bcharacter",
+     "annotation_name": "bcharacter",
+     "annotation": "Preset B. sunset: soft, glowing. night: deep, overlapping. desert: immediate, short grains. ocean: broad, fluid."
     }
    },
    {
@@ -1069,7 +1107,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       530,
-      440,
+      530,
       130,
       22
      ],
@@ -1087,7 +1125,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       180,
-      200,
+      290,
       60,
       22
      ],
@@ -1106,7 +1144,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       20,
-      290,
+      380,
       60,
       22
      ],
@@ -1117,6 +1155,244 @@
       "signal"
      ],
      "text": "plugout~"
+    }
+   },
+   {
+    "box": {
+     "id": "overview",
+     "maxclass": "comment",
+     "patching_rect": [
+      20,
+      38,
+      820,
+      62
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "HAZEVERB is a stereo ambient reverb with a granular layer. Your signal goes through a short gap (pre), optionally gets broken into grains (haze), then into a long, gently drifting reverb. Tone shapes the tail, and wet blends it with your dry signal. Pick a character, then use the holds and morph to perform it.",
+     "linecount": 4,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "ghead",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      38,
+      440,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "PARAMETERS",
+     "fontface": 1,
+     "fontsize": 13
+    }
+   },
+   {
+    "box": {
+     "id": "g_pre",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      68,
+      440,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "pre: Gap between your note and the reverb, 0 to 250 ms.",
+     "linecount": 1,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_decay",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      96,
+      440,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "decay: How long the reverb lasts, about 0.4 to 40 s.",
+     "linecount": 1,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_drift",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      124,
+      440,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "drift: Tape-like pitch wobble in the tail.",
+     "linecount": 1,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_tone",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      152,
+      440,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "tone: Centre is neutral. Left: fading notes get quieter and darker. Right: trims low frequencies.",
+     "linecount": 2,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_haze",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      198,
+      440,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "haze: Granular layer. Low adds a few grains, maximum feeds the reverb grains only.",
+     "linecount": 2,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_wet",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      244,
+      440,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "wet: Dry/wet balance. Maximum is reverb only.",
+     "linecount": 1,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_character",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      272,
+      440,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "character: sunset: soft, glowing. night: deep, overlapping. desert: immediate, short grains. ocean: broad, fluid.",
+     "linecount": 2,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_freeze",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      318,
+      440,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "freeze tail: holds the current reverb and takes no new input.",
+     "linecount": 1,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_infinite",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      346,
+      440,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "infinite decay: the tail never fades and new notes stack on it.",
+     "linecount": 2,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_hazefreeze",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      392,
+      440,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "freeze grains: holds what the grains remember while you keep playing.",
+     "linecount": 2,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_morph",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      438,
+      440,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "morph: Blends preset A (top controls) into preset B (lower row). CC 11 moves it in the standalone patch.",
+     "linecount": 2,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "g_mono",
+     "maxclass": "comment",
+     "patching_rect": [
+      880,
+      484,
+      440,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "mono input: feeds both sides from the left input.",
+     "linecount": 1,
+     "fontsize": 12
     }
    }
   ],
