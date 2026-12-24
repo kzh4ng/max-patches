@@ -1,4 +1,5 @@
-// Ambient reverb: pre-delay, granular "haze", 8-line feedback delay network, tone.
+// Signal path: input > haze grains > drift > tone = direct signal.
+// direct > pre-delay > reverb tank = return. The mix mode combines the two.
 xfade(a, b, t) { return a + (b - a) * t; }
 // leaves normal levels alone and only rounds off peaks
 soft(y) {
@@ -24,18 +25,25 @@ Param character(0, min=0, max=3);
 Param freeze(0, min=0, max=1);
 Param hazefreeze(0, min=0, max=1);
 Param infinite(0, min=0, max=1);
-Param mono(0, min=0, max=1);
-// Preset B, blended in by morph
+Param iomode(2, min=0, max=2);
+Param mixmode(0, min=0, max=2);
+Param fxbypass(0, min=0, max=1);
+Param trails(1, min=0, max=1);
+Param ingain(0, min=0, max=1);
+Param invol(1, min=0, max=1);
+Param volume(1, min=0, max=1);
+// Saved preset, reached through morph
 Param morph(0, min=0, max=1);
 Param bpre(0.4, min=0, max=1);
 Param bdecay(0.85, min=0, max=1);
 Param bdrift(0.5, min=0, max=1);
 Param btone(0.2, min=0, max=1);
-Param bhaze(0.7, min=0, max=1);
+Param bhaze(0.75, min=0, max=1);
 Param bwet(0.6, min=0, max=1);
 Param bcharacter(3, min=0, max=3);
 
 Delay predl(samplerate), predr(samplerate);
+Delay wowl(samplerate), wowr(samplerate);
 Delay apl1(samplerate), apl2(samplerate), apr1(samplerate), apr2(samplerate);
 Delay d1(samplerate), d2(samplerate), d3(samplerate), d4(samplerate);
 Delay d5(samplerate), d6(samplerate), d7(samplerate), d8(samplerate);
@@ -45,10 +53,12 @@ Data gstart(8), gage(8), glen(8), grate(8), gpan(8);
 History wpos(0), lfo1(0), lfo2(0), wobble(0);
 History lp1(0), lp2(0), lp3(0), lp4(0), lp5(0), lp6(0), lp7(0), lp8(0);
 History sm_morph(0), infamt(0), sm_char(0), sm_drift(0.25), sm_tone(0.5), sm_haze(0), sm_decay(0.6);
+History sm_byp(0), sm_gain(1), sm_vol(1), gll(0), glr(0);
 History env(0), tl(0), tr(0), hl(0), hr(0), frz(0), sm_pre(0.2), sm_wet(0.4);
 
 frz = frz + 0.002 * (freeze - frz);
 infamt = infamt + 0.002 * (infinite - infamt);
+hold = max(frz, infamt);
 sm_morph = sm_morph + 0.0005 * (morph - sm_morph);
 m = sm_morph;
 sm_pre = sm_pre + 0.0005 * (xfade(pre, bpre, m) - sm_pre);
@@ -58,31 +68,36 @@ sm_tone = sm_tone + 0.001 * (xfade(tone, btone, m) - sm_tone);
 sm_haze = sm_haze + 0.001 * (xfade(haze, bhaze, m) - sm_haze);
 sm_wet = sm_wet + 0.002 * (xfade(wet, bwet, m) - sm_wet);
 sm_char = sm_char + 0.0001 * (xfade(character, bcharacter, m) - sm_char);
+sm_gain = sm_gain + 0.002 * (pow(10, ingain) * invol - sm_gain);
+sm_vol = sm_vol + 0.002 * (volume - sm_vol);
+sm_byp = sm_byp + 0.002 * (fxbypass - sm_byp);
 cw = sm_char;
 
 // Each world moves reverb, drift, tone and grains together
-spread = world(cw, 1.0, 1.25, 0.7, 1.6);      // size of the space
-diffuse = world(cw, 0.68, 0.74, 0.35, 0.7);   // soft bloom vs immediate attack
-early = world(cw, 0.1, 0.0, 0.5, 0.1);        // direct reflections
-damp = world(cw, 0.45, 0.25, 0.8, 0.55);      // tail brightness
-drate = world(cw, 0.35, 0.12, 0.8, 0.18);     // drift speed
-sdep = world(cw, 1.0, 1.2, 0.5, 1.8);         // drift depth
-rel = world(cw, 0.00012, 0.00006, 0.0006, 0.00008);  // tone gate release
-gsec = world(cw, 0.18, 0.32, 0.05, 0.26);     // grain length
-gpitch = world(cw, 1.0, 0.5, 1.0, 1.0);       // second grain voice
-chance = world(cw, 0.2, 0.6, 0.0, 0.35);      // how often it is used
+spread = world(cw, 1.0, 1.25, 0.7, 1.6);
+diffuse = world(cw, 0.68, 0.74, 0.35, 0.7);
+early = world(cw, 0.12, 0.0, 0.5, 0.25);
+damp = world(cw, 0.45, 0.25, 0.8, 0.55);
+drate = world(cw, 0.35, 0.12, 0.8, 0.18);
+sdep = world(cw, 1.0, 1.2, 0.5, 1.8);
+rel = world(cw, 0.00012, 0.00006, 0.0006, 0.00008);
+gsec = world(cw, 0.18, 0.32, 0.05, 0.26);
+gpitch = world(cw, 2.0, 0.5, 1.0, 1.5);
+chance = world(cw, 0.12, 0.6, 0.0, 0.2);
+gcol = world(cw, 0.45, 0.2, 0.85, 0.6);
 
-inr = xfade(in2, in1, mono);
+rawr = in2;
+if (iomode < 1.5) { rawr = in1; }
+inl = in1 * sm_gain;
+inr = rawr * sm_gain;
 
-// Haze: record the input, replay short windowed grains from the past
-n = 384000;
-span = min(2 * samplerate, n);
+// Haze: the memory always records unless frozen, even while haze is off
+span = min(2 * samplerate, 384000);
 if (hazefreeze < 0.5) {
-    poke(grains, (in1 + inr) * 0.5, wpos);
+    poke(grains, (inl + inr) * 0.5, wpos);
     wpos = (wpos + 1) % span;
 }
 hz = sm_haze;
-if (hazefreeze >= 0.5) { hz = max(sm_haze, 0.35); }
 nact = 2 + floor(hz * 6 + 0.5);
 gl = 0; gr = 0;
 for (i = 0; i < 8; i += 1) {
@@ -109,15 +124,59 @@ for (i = 0; i < 8; i += 1) {
     }
 }
 gnorm = 1.4 / sqrt(nact);
-xl = xfade(in1, gl * gnorm, hz);
-xr = xfade(inr, gr * gnorm, hz);
+gll = gll + gcol * (gl * gnorm - gll);
+glr = glr + gcol * (gr * gnorm - glr);
+// low levels sit beside the clean signal; FULL is grains only
+clean = min(1, (1 - hz) * 2.5);
+xl = inl * clean + gll * hz;
+xr = inr * clean + glr * hz;
+
+// Drift: wow and flutter on the processed signal, none when fully down
+dr = sm_drift;
+lfo1 = (lfo1 + drate / samplerate) % 1;
+lfo2 = (lfo2 + drate * 1.37 / samplerate) % 1;
+wobble = wobble + 0.0008 * (noise() - wobble);
+vib = dr * dr * sdep * samplerate;
+wowl.write(xl);
+wowr.write(xr);
+tvl = 1 + vib * (0.002 * (1 + sin(twopi * lfo1)) + 0.012 * abs(wobble));
+tvr = 1 + vib * (0.002 * (1 + sin(twopi * lfo2)) + 0.012 * abs(wobble));
+xl = wowl.read(tvl, interp="linear");
+xr = wowr.read(tvr, interp="linear");
+
+// Tone, left: low-pass gate following the playing; fully left closes it.
+// Right: gentle low cut.
+level = abs(inl) + abs(inr);
+coef = rel / (1 + 3 * sm_decay);
+if (level > env) { coef = 0.01; }
+env = env + coef * (level - env);
+dark = clamp((0.5 - sm_tone) * 2, 0, 1);
+openness = clamp(sqrt(env * 4), 0, 1);
+cutoff = xfade(18000, 180 + 9000 * openness * openness, dark);
+lc = 1 - exp(-twopi * min(cutoff, samplerate * 0.45) / samplerate);
+tl = tl + lc * (xl - tl);
+tr = tr + lc * (xr - tr);
+lpg = xfade(1, openness, dark * 0.85) * clamp((1 - dark) * 4, 0, 1);
+xl = xfade(xl, tl, clamp(dark * 4, 0, 1)) * lpg;
+xr = xfade(xr, tr, clamp(dark * 4, 0, 1)) * lpg;
+thin = clamp((sm_tone - 0.5) * 2, 0, 1);
+hc = 1 - exp(-twopi * (20 + 380 * thin) / samplerate);
+hl = hl + hc * (xl - hl);
+hr = hr + hc * (xr - hr);
+dirl = xl - hl * thin;
+dirr = xr - hr * thin;
+
+// In the two send modes the reverb knob sets how much enters the tank
+tanksend = 1;
+if (mixmode >= 0.5) { tanksend = sm_wet; }
+tanksend = tanksend * (1 - sm_byp);
 
 // Pre-delay, up to 250 ms
 pt = max(1, sm_pre * 0.25 * samplerate);
 pl = predl.read(pt, interp="linear");
 pr = predr.read(pt, interp="linear");
-predl.write(xl);
-predr.write(xr);
+predl.write(dirl * tanksend);
+predr.write(dirr * tanksend);
 
 // Input diffusion
 k = diffuse;
@@ -130,12 +189,8 @@ u = pr - k * a; apr1.write(u); pr = a + k * u;
 a = apr2.read(0.0131 * samplerate);
 u = pr - k * a; apr2.write(u); pr = a + k * u;
 
-// Drift: slow wow plus filtered random flutter on the delay times
-dr = sm_drift;
-lfo1 = (lfo1 + drate / samplerate) % 1;
-lfo2 = (lfo2 + drate * 1.37 / samplerate) % 1;
-wobble = wobble + 0.0008 * (noise() - wobble);
-depth = dr * dr * 0.004 * sdep * samplerate;
+// a little movement inside the tank as well
+depth = dr * dr * 0.0015 * sdep * samplerate;
 m1 = sin(twopi * lfo1) * depth;
 m2 = sin(twopi * lfo2) * depth;
 m3 = wobble * depth * 6;
@@ -155,7 +210,6 @@ s7 = d7.read(t7 + m1, interp="linear");
 s8 = d8.read(t8 + m2, interp="linear");
 
 // Damping (opened up while frozen so the tail does not fade)
-hold = max(frz, infamt);
 c = xfade(damp, 1, hold);
 lp1 = lp1 + c * (s1 - lp1); lp2 = lp2 + c * (s2 - lp2);
 lp3 = lp3 + c * (s3 - lp3); lp4 = lp4 + c * (s4 - lp4);
@@ -197,30 +251,29 @@ d7.write(fixdenorm(xfade(y, soft(y), infamt)));
 y = (b4 - b8) * h + pr * feed;
 d8.write(fixdenorm(xfade(y, soft(y), infamt)));
 
-wl = (s1 + s3 + s5 + s7) * 0.5 + pl * early;
-wr = (s2 + s4 + s6 + s8) * 0.5 + pr * early;
+retl = (s1 + s3 + s5 + s7) * 0.5 + pl * early;
+retr = (s2 + s4 + s6 + s8) * 0.5 + pr * early;
 
-// Tone, left of centre: low-pass gate that follows the playing, so fading
-// notes get quieter and darker. Held sounds are left open.
-level = max(abs(wl) + abs(wr), abs(in1) + abs(inr));
-coef = rel;
-if (level > env) { coef = 0.01; }
-env = env + coef * (level - env);
-dark = clamp((0.5 - sm_tone) * 2, 0, 1) * (1 - hold);
-openness = clamp(sqrt(env * 4), 0, 1);
-cutoff = xfade(18000, 180 + 9000 * openness * openness, dark);
-lc = 1 - exp(-twopi * min(cutoff, samplerate * 0.45) / samplerate);
-tl = tl + lc * (wl - tl);
-tr = tr + lc * (wr - tr);
-lpg = xfade(1, openness, dark * 0.85);
-wl = xfade(wl, tl, clamp(dark * 4, 0, 1)) * lpg;
-wr = xfade(wr, tr, clamp(dark * 4, 0, 1)) * lpg;
-thin = clamp((sm_tone - 0.5) * 2, 0, 1);
-hc = 1 - exp(-twopi * (20 + 380 * thin) / samplerate);
-hl = hl + hc * (wl - hl);
-hr = hr + hc * (wr - hr);
-wl = wl - hl * thin;
-wr = wr - hr * thin;
-
-out1 = clamp(in1 * cos(sm_wet * halfpi) + wl * sin(sm_wet * halfpi), -1, 1);
-out2 = clamp(inr * cos(sm_wet * halfpi) + wr * sin(sm_wet * halfpi), -1, 1);
+// Mix modes: 0 dry/wet, 1 send, 2 wet send
+if (mixmode < 0.5) {
+    fxl = dirl * cos(sm_wet * halfpi) + retl * sin(sm_wet * halfpi);
+    fxr = dirr * cos(sm_wet * halfpi) + retr * sin(sm_wet * halfpi);
+    tail = sin(sm_wet * halfpi);
+} else {
+    keep = 1;
+    if (mixmode >= 1.5) { keep = 0; }
+    fxl = dirl * keep + retl;
+    fxr = dirr * keep + retr;
+    tail = 1;
+}
+// Bypass: the clean input passes; with trails the old tail rings out
+offl = in1 + retl * tail * trails * sm_vol;
+offr = rawr + retr * tail * trails * sm_vol;
+yl = xfade(fxl * sm_vol, offl, sm_byp);
+yr = xfade(fxr * sm_vol, offr, sm_byp);
+if (iomode < 0.5) {
+    yl = (yl + yr) * 0.5;
+    yr = yl;
+}
+out1 = clamp(yl, -1, 1);
+out2 = clamp(yr, -1, 1);

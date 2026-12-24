@@ -1,31 +1,23 @@
 # hazeverb
 
-Stereo ambient reverb with a granular layer. Its controls are modelled on the
-feature description of a hardware ambient pedal; the algorithm is our own.
+Stereo ambient reverb with a granular layer, modelled on the manual of a
+hardware ambient pedal. The algorithm is our own.
 
-Keep the three files together. Open `hazeverb.maxpat` in Max, or for Ableton
-paste `hazeverb-m4l.maxpat` into a blank Max Audio Effect and save the device
-next to `hazeverb.gendsp`.
+Keep the files together. Open `hazeverb.maxpat` in Max, or for Ableton paste
+`hazeverb-m4l.maxpat` into a blank Max Audio Effect and save the device next to
+`hazeverb.gendsp`. Each control is described in the patch window.
 
-| Control | Effect |
-|---|---|
-| pre | gap between the attack and the reverb, 0 to 250 ms |
-| decay | about 0.4 to 40 s |
-| drift | tape-like wow and flutter |
-| tone | left: low-pass gate, fading notes get quieter and darker; right: low cut |
-| haze | a few grains, up to grains only |
-| wet | dry/wet |
-| freeze tail | holds the reverb and takes no new input |
-| infinite decay | the tail never fades and new notes stack on it |
-| freeze grains | holds the grain memory |
-| morph | blends preset A (top row) into preset B; CC 11 in the standalone patch |
-| mono input | feeds both sides from the left input |
+Signal path: input, haze, drift, tone (the direct signal), then pre-delay and
+reverb. Mix modes: dry/wet, send, wet send.
 
-| Character | Feel |
-|---|---|
-| sunset | soft, glowing tails |
-| night | deep, overlapping, half-speed grains |
-| desert | immediate attacks, short grains |
-| ocean | broad and fluid |
+Holds: freeze, infinite, grain freeze, preset (1 s morph). `save preset` stores
+pre, reverb, decay, drift, tone, haze and character.
+
+MIDI (standalone patch): CC 1 expression, 7 volume, 11 input level, 69 grain
+freeze, 70 character, 73 pre, 74 tone, 75 decay, 77 drift, 80 bypass, 91 reverb,
+94 haze. Program change 0 returns to the current sound, others go to the preset.
+
+Not included: momentary holds, CC 64/79 (hold and assign), stored heel/toe
+expression mapping (CC 1 sweeps current to preset), true relay bypass.
 
 `hazeverb.genexpr` is a readable copy of the code inside `hazeverb.gendsp`.

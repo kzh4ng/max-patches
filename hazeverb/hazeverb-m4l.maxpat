@@ -10,10 +10,10 @@
   },
   "classnamespace": "box",
   "rect": [
-   60,
-   90,
-   1440,
-   760
+   40,
+   70,
+   1460,
+   900
   ],
   "boxes": [
    {
@@ -22,32 +22,86 @@
      "maxclass": "comment",
      "patching_rect": [
       20,
-      10,
-      800,
+      8,
+      900,
       22
      ],
      "numinlets": 1,
      "numoutlets": 0,
-     "text": "Hazeverb for Max for Live: paste into a blank Max Audio Effect, replacing its plugin~ and plugout~."
+     "text": "HAZEVERB",
+     "fontsize": 20,
+     "fontface": 1
     }
    },
    {
     "box": {
-     "id": "gen",
+     "id": "overview",
+     "maxclass": "comment",
+     "patching_rect": [
+      20,
+      42,
+      900,
+      58
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "A stereo ambient reverb. A note can stay close, drift out of focus, dissolve into grains or hang in the air while you play on. Your signal passes through haze (grains), drift and tone, then into the reverb. The mix mode decides how the two are blended.",
+     "linecount": 3,
+     "fontsize": 12
+    }
+   },
+   {
+    "box": {
+     "id": "ingain",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      20,
+      110,
+      56,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "ingain",
+       "parameter_shortname": "input",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.0
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "ingain",
+     "annotation_name": "ingain",
+     "annotation": "Input gain, 0 to +20 dB."
+    }
+   },
+   {
+    "box": {
+     "id": "ingain_m",
      "maxclass": "newobj",
      "patching_rect": [
       20,
-      330,
-      130,
+      165,
+      110,
       22
      ],
-     "numinlets": 2,
-     "numoutlets": 2,
+     "numinlets": 1,
+     "numoutlets": 1,
      "outlettype": [
-      "signal",
-      "signal"
+      ""
      ],
-     "text": "gen~ hazeverb"
+     "text": "prepend ingain"
     }
    },
    {
@@ -55,9 +109,9 @@
      "id": "pre",
      "maxclass": "live.dial",
      "patching_rect": [
-      20,
-      140,
-      50,
+      150,
+      110,
+      56,
       48
      ],
      "numinlets": 1,
@@ -76,24 +130,24 @@
        "parameter_mmax": 1.0,
        "parameter_unitstyle": 1,
        "parameter_initial": [
-        0.2
+        0.0
        ]
       }
      },
      "parameter_enable": 1,
      "varname": "pre",
      "annotation_name": "pre",
-     "annotation": "Gap between your note and the reverb, 0 to 250 ms."
+     "annotation": "Gap between your note and the first bloom of reverb, up to 250 ms. Does not delay the direct signal."
     }
    },
    {
     "box": {
-     "id": "prem",
+     "id": "pre_m",
      "maxclass": "newobj",
      "patching_rect": [
-      20,
-      220,
-      68,
+      150,
+      165,
+      110,
       22
      ],
      "numinlets": 1,
@@ -106,12 +160,66 @@
    },
    {
     "box": {
+     "id": "wet",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      280,
+      110,
+      56,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "wet",
+       "parameter_shortname": "reverb",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.5
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "wet",
+     "annotation_name": "wet",
+     "annotation": "REVERB. In dry/wet: direct to reverb only. In send and wet send: how much enters the reverb; existing tails keep ringing."
+    }
+   },
+   {
+    "box": {
+     "id": "wet_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      280,
+      165,
+      110,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend wet"
+    }
+   },
+   {
+    "box": {
      "id": "decay",
      "maxclass": "live.dial",
      "patching_rect": [
-      90,
-      140,
-      50,
+      410,
+      110,
+      56,
       48
      ],
      "numinlets": 1,
@@ -130,24 +238,24 @@
        "parameter_mmax": 1.0,
        "parameter_unitstyle": 1,
        "parameter_initial": [
-        0.6
+        0.5
        ]
       }
      },
      "parameter_enable": 1,
      "varname": "decay",
      "annotation_name": "decay",
-     "annotation": "How long the reverb lasts, about 0.4 to 40 s."
+     "annotation": "How long the space remembers, about 0.4 to 40 s."
     }
    },
    {
     "box": {
-     "id": "decaym",
+     "id": "decay_m",
      "maxclass": "newobj",
      "patching_rect": [
-      90,
-      220,
-      68,
+      410,
+      165,
+      110,
       22
      ],
      "numinlets": 1,
@@ -163,9 +271,9 @@
      "id": "drift",
      "maxclass": "live.dial",
      "patching_rect": [
-      160,
-      140,
-      50,
+      540,
+      110,
+      56,
       48
      ],
      "numinlets": 1,
@@ -184,24 +292,24 @@
        "parameter_mmax": 1.0,
        "parameter_unitstyle": 1,
        "parameter_initial": [
-        0.25
+        0.15
        ]
       }
      },
      "parameter_enable": 1,
      "varname": "drift",
      "annotation_name": "drift",
-     "annotation": "Tape-like pitch wobble in the tail."
+     "annotation": "Tape-like pitch movement on your signal and the tail. Off when fully down. Feels different in each character."
     }
    },
    {
     "box": {
-     "id": "driftm",
+     "id": "drift_m",
      "maxclass": "newobj",
      "patching_rect": [
-      160,
-      220,
-      68,
+      540,
+      165,
+      110,
       22
      ],
      "numinlets": 1,
@@ -217,9 +325,9 @@
      "id": "tone",
      "maxclass": "live.dial",
      "patching_rect": [
-      230,
-      140,
-      50,
+      670,
+      110,
+      56,
       48
      ],
      "numinlets": 1,
@@ -245,17 +353,17 @@
      "parameter_enable": 1,
      "varname": "tone",
      "annotation_name": "tone",
-     "annotation": "Centre is neutral. Left: fading notes get quieter and darker. Right: trims low frequencies."
+     "annotation": "Neutral at centre. Left: a low-pass gate follows your playing; fully left fades out playing and haze while the tail rings on. Right: cuts some lows."
     }
    },
    {
     "box": {
-     "id": "tonem",
+     "id": "tone_m",
      "maxclass": "newobj",
      "patching_rect": [
-      230,
-      220,
-      68,
+      670,
+      165,
+      110,
       22
      ],
      "numinlets": 1,
@@ -268,12 +376,12 @@
    },
    {
     "box": {
-     "id": "haze",
+     "id": "volume",
      "maxclass": "live.dial",
      "patching_rect": [
-      300,
-      140,
-      50,
+      800,
+      110,
+      56,
       48
      ],
      "numinlets": 1,
@@ -284,32 +392,32 @@
      ],
      "saved_attribute_attributes": {
       "valueof": {
-       "parameter_longname": "haze",
-       "parameter_shortname": "haze",
+       "parameter_longname": "volume",
+       "parameter_shortname": "volume",
        "parameter_initial_enable": 1,
        "parameter_type": 0,
        "parameter_mmin": 0.0,
        "parameter_mmax": 1.0,
        "parameter_unitstyle": 1,
        "parameter_initial": [
-        0.0
+        1.0
        ]
       }
      },
      "parameter_enable": 1,
-     "varname": "haze",
-     "annotation_name": "haze",
-     "annotation": "Granular layer. Low adds a few grains, maximum feeds the reverb grains only."
+     "varname": "volume",
+     "annotation_name": "volume",
+     "annotation": "Final output level. Not stored in the preset."
     }
    },
    {
     "box": {
-     "id": "hazem",
+     "id": "volume_m",
      "maxclass": "newobj",
      "patching_rect": [
-      300,
-      220,
-      68,
+      800,
+      165,
+      110,
       22
      ],
      "numinlets": 1,
@@ -317,61 +425,22 @@
      "outlettype": [
       ""
      ],
-     "text": "prepend haze"
+     "text": "prepend volume"
     }
    },
    {
     "box": {
-     "id": "wet",
-     "maxclass": "live.dial",
+     "id": "l_char",
+     "maxclass": "comment",
      "patching_rect": [
-      370,
-      140,
-      50,
-      48
-     ],
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "saved_attribute_attributes": {
-      "valueof": {
-       "parameter_longname": "wet",
-       "parameter_shortname": "wet",
-       "parameter_initial_enable": 1,
-       "parameter_type": 0,
-       "parameter_mmin": 0.0,
-       "parameter_mmax": 1.0,
-       "parameter_unitstyle": 1,
-       "parameter_initial": [
-        0.4
-       ]
-      }
-     },
-     "parameter_enable": 1,
-     "varname": "wet",
-     "annotation_name": "wet",
-     "annotation": "Dry/wet balance. Maximum is reverb only."
-    }
-   },
-   {
-    "box": {
-     "id": "wetm",
-     "maxclass": "newobj",
-     "patching_rect": [
-      370,
-      220,
-      68,
+      20,
+      205,
+      90,
       22
      ],
      "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend wet"
+     "numoutlets": 0,
+     "text": "character"
     }
    },
    {
@@ -379,9 +448,9 @@
      "id": "character",
      "maxclass": "live.tab",
      "patching_rect": [
-      460,
-      145,
-      240,
+      110,
+      205,
+      260,
       22
      ],
      "numinlets": 1,
@@ -413,7 +482,134 @@
      "parameter_enable": 1,
      "varname": "character",
      "annotation_name": "character",
-     "annotation": "sunset: soft, glowing. night: deep, overlapping. desert: immediate, short grains. ocean: broad, fluid."
+     "annotation": "sunset: soft glow. night: overlapping, blurred. desert: immediate attack. ocean: broad and fluid."
+    }
+   },
+   {
+    "box": {
+     "id": "l_haze",
+     "maxclass": "comment",
+     "patching_rect": [
+      400,
+      205,
+      50,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "haze"
+    }
+   },
+   {
+    "box": {
+     "id": "hazesel",
+     "maxclass": "live.tab",
+     "patching_rect": [
+      450,
+      205,
+      300,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      ""
+     ],
+     "num_lines_patching": 1,
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "hazesel",
+       "parameter_shortname": "hazesel",
+       "parameter_initial_enable": 1,
+       "parameter_type": 2,
+       "parameter_enum": [
+        "off",
+        "low",
+        "medium",
+        "high",
+        "full"
+       ],
+       "parameter_mmax": 4,
+       "parameter_initial": [
+        0
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "hazesel",
+     "annotation_name": "haze",
+     "annotation": "Granular layer. off, low and medium add grains, high pushes them forward, full is grains only with your clean signal muted."
+    }
+   },
+   {
+    "box": {
+     "id": "character_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      110,
+      235,
+      121,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend character"
+    }
+   },
+   {
+    "box": {
+     "id": "hz_x",
+     "maxclass": "newobj",
+     "patching_rect": [
+      450,
+      235,
+      50,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "* 0.25"
+    }
+   },
+   {
+    "box": {
+     "id": "haze_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      510,
+      235,
+      86,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend haze"
+    }
+   },
+   {
+    "box": {
+     "id": "l_hold",
+     "maxclass": "comment",
+     "patching_rect": [
+      20,
+      275,
+      90,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "hold"
     }
    },
    {
@@ -421,9 +617,9 @@
      "id": "freeze",
      "maxclass": "live.text",
      "patching_rect": [
-      460,
-      185,
-      115,
+      110,
+      275,
+      110,
       22
      ],
      "numinlets": 1,
@@ -432,7 +628,8 @@
       "",
       ""
      ],
-     "text": "freeze tail",
+     "text": "freeze",
+     "texton": "freeze",
      "saved_attribute_attributes": {
       "valueof": {
        "parameter_longname": "freeze",
@@ -451,103 +648,8 @@
      },
      "parameter_enable": 1,
      "varname": "freeze",
-     "texton": "freeze tail",
      "annotation_name": "freeze",
-     "annotation": "freeze tail: holds the current reverb and takes no new input."
-    }
-   },
-   {
-    "box": {
-     "id": "hazefreeze",
-     "maxclass": "live.text",
-     "patching_rect": [
-      585,
-      185,
-      115,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "text": "freeze grains",
-     "saved_attribute_attributes": {
-      "valueof": {
-       "parameter_longname": "hazefreeze",
-       "parameter_shortname": "hazefreeze",
-       "parameter_initial_enable": 1,
-       "parameter_type": 2,
-       "parameter_enum": [
-        "off",
-        "on"
-       ],
-       "parameter_mmax": 1,
-       "parameter_initial": [
-        0
-       ]
-      }
-     },
-     "parameter_enable": 1,
-     "varname": "hazefreeze",
-     "texton": "freeze grains",
-     "annotation_name": "hazefreeze",
-     "annotation": "freeze grains: holds what the grains remember while you keep playing."
-    }
-   },
-   {
-    "box": {
-     "id": "characterm",
-     "maxclass": "newobj",
-     "patching_rect": [
-      460,
-      260,
-      128,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend character"
-    }
-   },
-   {
-    "box": {
-     "id": "freezem",
-     "maxclass": "newobj",
-     "patching_rect": [
-      590,
-      260,
-      128,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend freeze"
-    }
-   },
-   {
-    "box": {
-     "id": "hazefreezem",
-     "maxclass": "newobj",
-     "patching_rect": [
-      720,
-      260,
-      128,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend hazefreeze"
+     "annotation": "freeze: holds the tail. New notes stay audible but do not enter it. Turns infinite off."
     }
    },
    {
@@ -555,9 +657,9 @@
      "id": "infinite",
      "maxclass": "live.text",
      "patching_rect": [
-      710,
-      185,
-      115,
+      240,
+      275,
+      110,
       22
      ],
      "numinlets": 1,
@@ -566,7 +668,8 @@
       "",
       ""
      ],
-     "text": "infinite decay",
+     "text": "infinite",
+     "texton": "infinite",
      "saved_attribute_attributes": {
       "valueof": {
        "parameter_longname": "infinite",
@@ -585,37 +688,18 @@
      },
      "parameter_enable": 1,
      "varname": "infinite",
-     "texton": "infinite decay",
      "annotation_name": "infinite",
-     "annotation": "infinite decay: the tail never fades and new notes stack on it."
+     "annotation": "infinite: the tail sustains and new notes build into it. Overrides decay. Turns freeze off."
     }
    },
    {
     "box": {
-     "id": "infinitem",
-     "maxclass": "newobj",
-     "patching_rect": [
-      710,
-      295,
-      110,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend infinite"
-    }
-   },
-   {
-    "box": {
-     "id": "mono",
+     "id": "hazefreeze",
      "maxclass": "live.text",
      "patching_rect": [
-      835,
-      220,
-      115,
+      370,
+      275,
+      110,
       22
      ],
      "numinlets": 1,
@@ -624,11 +708,12 @@
       "",
       ""
      ],
-     "text": "mono input",
+     "text": "grain freeze",
+     "texton": "grain freeze",
      "saved_attribute_attributes": {
       "valueof": {
-       "parameter_longname": "mono",
-       "parameter_shortname": "mono",
+       "parameter_longname": "hazefreeze",
+       "parameter_shortname": "hazefreeze",
        "parameter_initial_enable": 1,
        "parameter_type": 2,
        "parameter_enum": [
@@ -642,367 +727,559 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "mono",
-     "texton": "mono input",
-     "annotation_name": "mono",
-     "annotation": "mono input: feeds both sides from the left input."
+     "varname": "hazefreeze",
+     "annotation_name": "hazefreeze",
+     "annotation": "grain freeze: holds the grain memory while everything else stays live."
     }
    },
    {
     "box": {
-     "id": "monom",
-     "maxclass": "newobj",
+     "id": "preset",
+     "maxclass": "live.text",
      "patching_rect": [
-      835,
-      295,
+      500,
+      275,
       110,
       22
      ],
      "numinlets": 1,
-     "numoutlets": 1,
+     "numoutlets": 2,
      "outlettype": [
+      "",
       ""
      ],
-     "text": "prepend mono"
+     "text": "preset",
+     "texton": "preset",
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "preset",
+       "parameter_shortname": "preset",
+       "parameter_initial_enable": 1,
+       "parameter_type": 2,
+       "parameter_enum": [
+        "off",
+        "on"
+       ],
+       "parameter_mmax": 1,
+       "parameter_initial": [
+        0
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "preset",
+     "annotation_name": "preset",
+     "annotation": "preset: glides to the saved sound over 1 s, and back again."
     }
    },
    {
     "box": {
-     "id": "blab",
+     "id": "freeze_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      110,
+      305,
+      100,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend freeze"
+    }
+   },
+   {
+    "box": {
+     "id": "infinite_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      240,
+      305,
+      114,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend infinite"
+    }
+   },
+   {
+    "box": {
+     "id": "hazefreeze_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      370,
+      305,
+      128,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend hazefreeze"
+    }
+   },
+   {
+    "box": {
+     "id": "freeze_sel",
+     "maxclass": "newobj",
+     "patching_rect": [
+      640,
+      305,
+      45,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "text": "sel 1"
+    }
+   },
+   {
+    "box": {
+     "id": "freeze_off",
+     "maxclass": "message",
+     "patching_rect": [
+      640,
+      335,
+      28,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "0"
+    }
+   },
+   {
+    "box": {
+     "id": "infinite_sel",
+     "maxclass": "newobj",
+     "patching_rect": [
+      730,
+      305,
+      45,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "text": "sel 1"
+    }
+   },
+   {
+    "box": {
+     "id": "infinite_off",
+     "maxclass": "message",
+     "patching_rect": [
+      730,
+      335,
+      28,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "0"
+    }
+   },
+   {
+    "box": {
+     "id": "save",
+     "maxclass": "textbutton",
+     "patching_rect": [
+      640,
+      275,
+      110,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      ""
+     ],
+     "text": "save preset",
+     "annotation_name": "save",
+     "annotation": "save preset: stores pre, reverb, decay, drift, tone, haze and character."
+    }
+   },
+   {
+    "box": {
+     "id": "release",
+     "maxclass": "textbutton",
+     "patching_rect": [
+      770,
+      275,
+      110,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      ""
+     ],
+     "text": "release all",
+     "annotation_name": "release",
+     "annotation": "release all: turns every hold off."
+    }
+   },
+   {
+    "box": {
+     "id": "rel_t",
+     "maxclass": "newobj",
+     "patching_rect": [
+      820,
+      305,
+      70,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "text": "t b b"
+    }
+   },
+   {
+    "box": {
+     "id": "rel_0",
+     "maxclass": "message",
+     "patching_rect": [
+      820,
+      335,
+      28,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "0"
+    }
+   },
+   {
+    "box": {
+     "id": "pr_msg",
+     "maxclass": "message",
+     "patching_rect": [
+      500,
+      335,
+      62,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "$1 1000"
+    }
+   },
+   {
+    "box": {
+     "id": "pr_line",
+     "maxclass": "newobj",
+     "patching_rect": [
+      500,
+      365,
+      50,
+      22
+     ],
+     "numinlets": 3,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "text": "line 0."
+    }
+   },
+   {
+    "box": {
+     "id": "l_setup",
      "maxclass": "comment",
      "patching_rect": [
       20,
-      420,
-      700,
+      405,
+      90,
       22
      ],
      "numinlets": 1,
      "numoutlets": 0,
-     "text": "Preset B (morph blends from the top row to this one)"
+     "text": "setup"
     }
    },
    {
     "box": {
-     "id": "bpre",
-     "maxclass": "live.dial",
+     "id": "mixmode",
+     "maxclass": "live.tab",
+     "patching_rect": [
+      110,
+      405,
+      230,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      ""
+     ],
+     "num_lines_patching": 1,
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "mixmode",
+       "parameter_shortname": "mixmode",
+       "parameter_initial_enable": 1,
+       "parameter_type": 2,
+       "parameter_enum": [
+        "dry/wet",
+        "send",
+        "wet send"
+       ],
+       "parameter_mmax": 2,
+       "parameter_initial": [
+        0
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "mixmode",
+     "annotation_name": "mixmode",
+     "annotation": "Mix mode: dry/wet for inserts, send keeps the direct level, wet send is for aux sends."
+    }
+   },
+   {
+    "box": {
+     "id": "iomode",
+     "maxclass": "live.tab",
+     "patching_rect": [
+      360,
+      405,
+      290,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      ""
+     ],
+     "num_lines_patching": 1,
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "iomode",
+       "parameter_shortname": "iomode",
+       "parameter_initial_enable": 1,
+       "parameter_type": 2,
+       "parameter_enum": [
+        "mono/mono",
+        "mono/stereo",
+        "stereo"
+       ],
+       "parameter_mmax": 2,
+       "parameter_initial": [
+        2
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "iomode",
+     "annotation_name": "iomode",
+     "annotation": "Routing: mono in/out, mono in with stereo out, or stereo."
+    }
+   },
+   {
+    "box": {
+     "id": "fxbypass",
+     "maxclass": "live.text",
+     "patching_rect": [
+      670,
+      405,
+      90,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "text": "bypass",
+     "texton": "bypass",
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "fxbypass",
+       "parameter_shortname": "fxbypass",
+       "parameter_initial_enable": 1,
+       "parameter_type": 2,
+       "parameter_enum": [
+        "off",
+        "on"
+       ],
+       "parameter_mmax": 1,
+       "parameter_initial": [
+        0
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "fxbypass",
+     "annotation_name": "fxbypass",
+     "annotation": "bypass: your clean input passes through."
+    }
+   },
+   {
+    "box": {
+     "id": "trails",
+     "maxclass": "live.text",
+     "patching_rect": [
+      770,
+      405,
+      90,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "text": "trails",
+     "texton": "trails",
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "trails",
+       "parameter_shortname": "trails",
+       "parameter_initial_enable": 1,
+       "parameter_type": 2,
+       "parameter_enum": [
+        "off",
+        "on"
+       ],
+       "parameter_mmax": 1,
+       "parameter_initial": [
+        1
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "trails",
+     "annotation_name": "trails",
+     "annotation": "trails: on lets the tail ring out in bypass, off cuts it."
+    }
+   },
+   {
+    "box": {
+     "id": "mixmode_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      110,
+      435,
+      107,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend mixmode"
+    }
+   },
+   {
+    "box": {
+     "id": "iomode_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      360,
+      435,
+      100,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend iomode"
+    }
+   },
+   {
+    "box": {
+     "id": "fxbypass_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      670,
+      435,
+      114,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend fxbypass"
+    }
+   },
+   {
+    "box": {
+     "id": "trails_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      790,
+      435,
+      100,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend trails"
+    }
+   },
+   {
+    "box": {
+     "id": "l_saved",
+     "maxclass": "comment",
      "patching_rect": [
       20,
-      450,
-      50,
-      48
-     ],
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "saved_attribute_attributes": {
-      "valueof": {
-       "parameter_longname": "bpre",
-       "parameter_shortname": "bpre",
-       "parameter_initial_enable": 1,
-       "parameter_type": 0,
-       "parameter_mmin": 0.0,
-       "parameter_mmax": 1.0,
-       "parameter_unitstyle": 1,
-       "parameter_initial": [
-        0.4
-       ]
-      }
-     },
-     "parameter_enable": 1,
-     "varname": "bpre",
-     "annotation_name": "bpre",
-     "annotation": "Preset B. Gap between your note and the reverb, 0 to 250 ms."
-    }
-   },
-   {
-    "box": {
-     "id": "bprem",
-     "maxclass": "newobj",
-     "patching_rect": [
-      20,
-      530,
-      68,
+      480,
+      600,
       22
      ],
      "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend bpre"
-    }
-   },
-   {
-    "box": {
-     "id": "bdecay",
-     "maxclass": "live.dial",
-     "patching_rect": [
-      90,
-      450,
-      50,
-      48
-     ],
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "saved_attribute_attributes": {
-      "valueof": {
-       "parameter_longname": "bdecay",
-       "parameter_shortname": "bdecay",
-       "parameter_initial_enable": 1,
-       "parameter_type": 0,
-       "parameter_mmin": 0.0,
-       "parameter_mmax": 1.0,
-       "parameter_unitstyle": 1,
-       "parameter_initial": [
-        0.85
-       ]
-      }
-     },
-     "parameter_enable": 1,
-     "varname": "bdecay",
-     "annotation_name": "bdecay",
-     "annotation": "Preset B. How long the reverb lasts, about 0.4 to 40 s."
-    }
-   },
-   {
-    "box": {
-     "id": "bdecaym",
-     "maxclass": "newobj",
-     "patching_rect": [
-      90,
-      530,
-      68,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend bdecay"
-    }
-   },
-   {
-    "box": {
-     "id": "bdrift",
-     "maxclass": "live.dial",
-     "patching_rect": [
-      160,
-      450,
-      50,
-      48
-     ],
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "saved_attribute_attributes": {
-      "valueof": {
-       "parameter_longname": "bdrift",
-       "parameter_shortname": "bdrift",
-       "parameter_initial_enable": 1,
-       "parameter_type": 0,
-       "parameter_mmin": 0.0,
-       "parameter_mmax": 1.0,
-       "parameter_unitstyle": 1,
-       "parameter_initial": [
-        0.5
-       ]
-      }
-     },
-     "parameter_enable": 1,
-     "varname": "bdrift",
-     "annotation_name": "bdrift",
-     "annotation": "Preset B. Tape-like pitch wobble in the tail."
-    }
-   },
-   {
-    "box": {
-     "id": "bdriftm",
-     "maxclass": "newobj",
-     "patching_rect": [
-      160,
-      530,
-      68,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend bdrift"
-    }
-   },
-   {
-    "box": {
-     "id": "btone",
-     "maxclass": "live.dial",
-     "patching_rect": [
-      230,
-      450,
-      50,
-      48
-     ],
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "saved_attribute_attributes": {
-      "valueof": {
-       "parameter_longname": "btone",
-       "parameter_shortname": "btone",
-       "parameter_initial_enable": 1,
-       "parameter_type": 0,
-       "parameter_mmin": 0.0,
-       "parameter_mmax": 1.0,
-       "parameter_unitstyle": 1,
-       "parameter_initial": [
-        0.2
-       ]
-      }
-     },
-     "parameter_enable": 1,
-     "varname": "btone",
-     "annotation_name": "btone",
-     "annotation": "Preset B. Centre is neutral. Left: fading notes get quieter and darker. Right: trims low frequencies."
-    }
-   },
-   {
-    "box": {
-     "id": "btonem",
-     "maxclass": "newobj",
-     "patching_rect": [
-      230,
-      530,
-      68,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend btone"
-    }
-   },
-   {
-    "box": {
-     "id": "bhaze",
-     "maxclass": "live.dial",
-     "patching_rect": [
-      300,
-      450,
-      50,
-      48
-     ],
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "saved_attribute_attributes": {
-      "valueof": {
-       "parameter_longname": "bhaze",
-       "parameter_shortname": "bhaze",
-       "parameter_initial_enable": 1,
-       "parameter_type": 0,
-       "parameter_mmin": 0.0,
-       "parameter_mmax": 1.0,
-       "parameter_unitstyle": 1,
-       "parameter_initial": [
-        0.7
-       ]
-      }
-     },
-     "parameter_enable": 1,
-     "varname": "bhaze",
-     "annotation_name": "bhaze",
-     "annotation": "Preset B. Granular layer. Low adds a few grains, maximum feeds the reverb grains only."
-    }
-   },
-   {
-    "box": {
-     "id": "bhazem",
-     "maxclass": "newobj",
-     "patching_rect": [
-      300,
-      530,
-      68,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend bhaze"
-    }
-   },
-   {
-    "box": {
-     "id": "bwet",
-     "maxclass": "live.dial",
-     "patching_rect": [
-      370,
-      450,
-      50,
-      48
-     ],
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "saved_attribute_attributes": {
-      "valueof": {
-       "parameter_longname": "bwet",
-       "parameter_shortname": "bwet",
-       "parameter_initial_enable": 1,
-       "parameter_type": 0,
-       "parameter_mmin": 0.0,
-       "parameter_mmax": 1.0,
-       "parameter_unitstyle": 1,
-       "parameter_initial": [
-        0.6
-       ]
-      }
-     },
-     "parameter_enable": 1,
-     "varname": "bwet",
-     "annotation_name": "bwet",
-     "annotation": "Preset B. Dry/wet balance. Maximum is reverb only."
-    }
-   },
-   {
-    "box": {
-     "id": "bwetm",
-     "maxclass": "newobj",
-     "patching_rect": [
-      370,
-      530,
-      68,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "text": "prepend bwet"
+     "numoutlets": 0,
+     "text": "Saved preset (set by save preset, or edit here). The morph knob moves between the controls above and these."
     }
    },
    {
@@ -1010,9 +1287,9 @@
      "id": "morph",
      "maxclass": "live.dial",
      "patching_rect": [
-      440,
-      450,
-      50,
+      20,
+      510,
+      56,
       48
      ],
      "numinlets": 1,
@@ -1038,17 +1315,17 @@
      "parameter_enable": 1,
      "varname": "morph",
      "annotation_name": "morph",
-     "annotation": "Blends preset A (top controls) into preset B (lower row). CC 11 moves it in the standalone patch."
+     "annotation": "Expression: sweeps from the current controls to the saved preset."
     }
    },
    {
     "box": {
-     "id": "morphm",
+     "id": "morph_m",
      "maxclass": "newobj",
      "patching_rect": [
-      440,
-      530,
-      68,
+      20,
+      565,
+      93,
       22
      ],
      "numinlets": 1,
@@ -1061,12 +1338,377 @@
    },
    {
     "box": {
+     "id": "lb_morph",
+     "maxclass": "comment",
+     "patching_rect": [
+      76,
+      525,
+      70,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "morph"
+    }
+   },
+   {
+    "box": {
+     "id": "bpre",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      150,
+      510,
+      56,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bpre",
+       "parameter_shortname": "bpre",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.4
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bpre"
+    }
+   },
+   {
+    "box": {
+     "id": "bpre_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      150,
+      565,
+      86,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bpre"
+    }
+   },
+   {
+    "box": {
+     "id": "lb_bpre",
+     "maxclass": "comment",
+     "patching_rect": [
+      206,
+      525,
+      70,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "pre"
+    }
+   },
+   {
+    "box": {
+     "id": "bwet",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      280,
+      510,
+      56,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bwet",
+       "parameter_shortname": "bwet",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.6
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bwet"
+    }
+   },
+   {
+    "box": {
+     "id": "bwet_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      280,
+      565,
+      86,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bwet"
+    }
+   },
+   {
+    "box": {
+     "id": "lb_bwet",
+     "maxclass": "comment",
+     "patching_rect": [
+      336,
+      525,
+      70,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "reverb"
+    }
+   },
+   {
+    "box": {
+     "id": "bdecay",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      410,
+      510,
+      56,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bdecay",
+       "parameter_shortname": "bdecay",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.85
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bdecay"
+    }
+   },
+   {
+    "box": {
+     "id": "bdecay_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      410,
+      565,
+      100,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bdecay"
+    }
+   },
+   {
+    "box": {
+     "id": "lb_bdecay",
+     "maxclass": "comment",
+     "patching_rect": [
+      466,
+      525,
+      70,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "decay"
+    }
+   },
+   {
+    "box": {
+     "id": "bdrift",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      540,
+      510,
+      56,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bdrift",
+       "parameter_shortname": "bdrift",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.5
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bdrift"
+    }
+   },
+   {
+    "box": {
+     "id": "bdrift_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      540,
+      565,
+      100,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bdrift"
+    }
+   },
+   {
+    "box": {
+     "id": "lb_bdrift",
+     "maxclass": "comment",
+     "patching_rect": [
+      596,
+      525,
+      70,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "drift"
+    }
+   },
+   {
+    "box": {
+     "id": "btone",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      670,
+      510,
+      56,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "btone",
+       "parameter_shortname": "btone",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.2
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "btone"
+    }
+   },
+   {
+    "box": {
+     "id": "btone_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      670,
+      565,
+      93,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend btone"
+    }
+   },
+   {
+    "box": {
+     "id": "lb_btone",
+     "maxclass": "comment",
+     "patching_rect": [
+      726,
+      525,
+      70,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "tone"
+    }
+   },
+   {
+    "box": {
+     "id": "l_bchar",
+     "maxclass": "comment",
+     "patching_rect": [
+      20,
+      605,
+      90,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "character"
+    }
+   },
+   {
+    "box": {
      "id": "bcharacter",
      "maxclass": "live.tab",
      "patching_rect": [
-      530,
-      460,
-      240,
+      110,
+      605,
+      260,
       22
      ],
      "numinlets": 1,
@@ -1096,19 +1738,73 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bcharacter",
-     "annotation_name": "bcharacter",
-     "annotation": "Preset B. sunset: soft, glowing. night: deep, overlapping. desert: immediate, short grains. ocean: broad, fluid."
+     "varname": "bcharacter"
     }
    },
    {
     "box": {
-     "id": "bcharacterm",
+     "id": "l_bhaze",
+     "maxclass": "comment",
+     "patching_rect": [
+      400,
+      605,
+      50,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "haze"
+    }
+   },
+   {
+    "box": {
+     "id": "bhazesel",
+     "maxclass": "live.tab",
+     "patching_rect": [
+      450,
+      605,
+      300,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      ""
+     ],
+     "num_lines_patching": 1,
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bhazesel",
+       "parameter_shortname": "bhazesel",
+       "parameter_initial_enable": 1,
+       "parameter_type": 2,
+       "parameter_enum": [
+        "off",
+        "low",
+        "medium",
+        "high",
+        "full"
+       ],
+       "parameter_mmax": 4,
+       "parameter_initial": [
+        3
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bhazesel"
+    }
+   },
+   {
+    "box": {
+     "id": "bcharacter_m",
      "maxclass": "newobj",
      "patching_rect": [
-      530,
-      530,
-      130,
+      110,
+      635,
+      128,
       22
      ],
      "numinlets": 1,
@@ -1121,11 +1817,549 @@
    },
    {
     "box": {
+     "id": "bhz_x",
+     "maxclass": "newobj",
+     "patching_rect": [
+      450,
+      635,
+      50,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "* 0.25"
+    }
+   },
+   {
+    "box": {
+     "id": "bhaze_m",
+     "maxclass": "newobj",
+     "patching_rect": [
+      510,
+      635,
+      93,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bhaze"
+    }
+   },
+   {
+    "box": {
+     "id": "st_pre",
+     "maxclass": "newobj",
+     "patching_rect": [
+      20,
+      675,
+      60,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "float"
+    }
+   },
+   {
+    "box": {
+     "id": "st_wet",
+     "maxclass": "newobj",
+     "patching_rect": [
+      95,
+      675,
+      60,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "float"
+    }
+   },
+   {
+    "box": {
+     "id": "st_decay",
+     "maxclass": "newobj",
+     "patching_rect": [
+      170,
+      675,
+      60,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "float"
+    }
+   },
+   {
+    "box": {
+     "id": "st_drift",
+     "maxclass": "newobj",
+     "patching_rect": [
+      245,
+      675,
+      60,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "float"
+    }
+   },
+   {
+    "box": {
+     "id": "st_tone",
+     "maxclass": "newobj",
+     "patching_rect": [
+      320,
+      675,
+      60,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "float"
+    }
+   },
+   {
+    "box": {
+     "id": "st_character",
+     "maxclass": "newobj",
+     "patching_rect": [
+      395,
+      675,
+      60,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "int"
+    }
+   },
+   {
+    "box": {
+     "id": "st_hazesel",
+     "maxclass": "newobj",
+     "patching_rect": [
+      470,
+      675,
+      60,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "int"
+    }
+   },
+   {
+    "box": {
+     "id": "gen",
+     "maxclass": "newobj",
+     "patching_rect": [
+      20,
+      720,
+      130,
+      22
+     ],
+     "numinlets": 2,
+     "numoutlets": 2,
+     "outlettype": [
+      "signal",
+      "signal"
+     ],
+     "text": "gen~ hazeverb"
+    }
+   },
+   {
+    "box": {
+     "id": "g_head",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      42,
+      460,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "PARAMETERS",
+     "fontface": 1,
+     "fontsize": 13
+    }
+   },
+   {
+    "box": {
+     "id": "g_ingain",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      70,
+      460,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "input: Input gain, 0 to +20 dB.",
+     "linecount": 1,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_pre",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      95,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "pre: Gap between your note and the first bloom of reverb, up to 250 ms. Does not delay the direct signal.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_wet",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      138,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "reverb: REVERB. In dry/wet: direct to reverb only. In send and wet send: how much enters the reverb; existing tails keep ringing.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_decay",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      181,
+      460,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "decay: How long the space remembers, about 0.4 to 40 s.",
+     "linecount": 1,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_drift",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      206,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "drift: Tape-like pitch movement on your signal and the tail. Off when fully down. Feels different in each character.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_tone",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      249,
+      460,
+      58
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "tone: Neutral at centre. Left: a low-pass gate follows your playing; fully left fades out playing and haze while the tail rings on. Right: cuts some lows.",
+     "linecount": 3,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_volume",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      310,
+      460,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "volume: Final output level. Not stored in the preset.",
+     "linecount": 1,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_character",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      335,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "sunset: soft glow. night: overlapping, blurred. desert: immediate attack. ocean: broad and fluid.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_haze",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      378,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "haze: Granular layer. off, low and medium add grains, high pushes them forward, full is grains only with your clean signal muted.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_freeze",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      421,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "freeze: holds the tail. New notes stay audible but do not enter it. Turns infinite off.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_infinite",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      464,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "infinite: the tail sustains and new notes build into it. Overrides decay. Turns freeze off.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_hazefreeze",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      507,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "grain freeze: holds the grain memory while everything else stays live.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_preset",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      550,
+      460,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "preset: glides to the saved sound over 1 s, and back again.",
+     "linecount": 1,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_save",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      575,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "save preset: stores pre, reverb, decay, drift, tone, haze and character.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_release",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      618,
+      460,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "release all: turns every hold off.",
+     "linecount": 1,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_mixmode",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      643,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "Mix mode: dry/wet for inserts, send keeps the direct level, wet send is for aux sends.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_iomode",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      686,
+      460,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "Routing: mono in/out, mono in with stereo out, or stereo.",
+     "linecount": 1,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_fxbypass",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      711,
+      460,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "bypass: your clean input passes through.",
+     "linecount": 1,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_trails",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      736,
+      460,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "trails: on lets the tail ring out in bypass, off cuts it.",
+     "linecount": 1,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "g_morph",
+     "maxclass": "comment",
+     "patching_rect": [
+      960,
+      761,
+      460,
+      40
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "morph: Expression: sweeps from the current controls to the saved preset.",
+     "linecount": 2,
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
      "id": "pin",
      "maxclass": "newobj",
      "patching_rect": [
       180,
-      290,
+      720,
       60,
       22
      ],
@@ -1144,7 +2378,7 @@
      "maxclass": "newobj",
      "patching_rect": [
       20,
-      380,
+      760,
       60,
       22
      ],
@@ -1159,240 +2393,18 @@
    },
    {
     "box": {
-     "id": "overview",
+     "id": "l_m4l",
      "maxclass": "comment",
      "patching_rect": [
-      20,
-      38,
-      820,
-      62
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "HAZEVERB is a stereo ambient reverb with a granular layer. Your signal goes through a short gap (pre), optionally gets broken into grains (haze), then into a long, gently drifting reverb. Tone shapes the tail, and wet blends it with your dry signal. Pick a character, then use the holds and morph to perform it.",
-     "linecount": 4,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "ghead",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      38,
-      440,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "PARAMETERS",
-     "fontface": 1,
-     "fontsize": 13
-    }
-   },
-   {
-    "box": {
-     "id": "g_pre",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      68,
-      440,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "pre: Gap between your note and the reverb, 0 to 250 ms.",
-     "linecount": 1,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_decay",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      96,
-      440,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "decay: How long the reverb lasts, about 0.4 to 40 s.",
-     "linecount": 1,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_drift",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      124,
-      440,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "drift: Tape-like pitch wobble in the tail.",
-     "linecount": 1,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_tone",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      152,
-      440,
+      260,
+      720,
+      600,
       40
      ],
      "numinlets": 1,
      "numoutlets": 0,
-     "text": "tone: Centre is neutral. Left: fading notes get quieter and darker. Right: trims low frequencies.",
-     "linecount": 2,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_haze",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      198,
-      440,
-      40
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "haze: Granular layer. Low adds a few grains, maximum feeds the reverb grains only.",
-     "linecount": 2,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_wet",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      244,
-      440,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "wet: Dry/wet balance. Maximum is reverb only.",
-     "linecount": 1,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_character",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      272,
-      440,
-      40
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "character: sunset: soft, glowing. night: deep, overlapping. desert: immediate, short grains. ocean: broad, fluid.",
-     "linecount": 2,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_freeze",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      318,
-      440,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "freeze tail: holds the current reverb and takes no new input.",
-     "linecount": 1,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_infinite",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      346,
-      440,
-      40
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "infinite decay: the tail never fades and new notes stack on it.",
-     "linecount": 2,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_hazefreeze",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      392,
-      440,
-      40
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "freeze grains: holds what the grains remember while you keep playing.",
-     "linecount": 2,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_morph",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      438,
-      440,
-      40
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "morph: Blends preset A (top controls) into preset B (lower row). CC 11 moves it in the standalone patch.",
-     "linecount": 2,
-     "fontsize": 12
-    }
-   },
-   {
-    "box": {
-     "id": "g_mono",
-     "maxclass": "comment",
-     "patching_rect": [
-      970,
-      484,
-      440,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "mono input: feeds both sides from the left input.",
-     "linecount": 1,
-     "fontsize": 12
+     "text": "Max for Live: paste into a blank Max Audio Effect, replacing its plugin~ and plugout~. MIDI-map the controls in Live.",
+     "linecount": 2
     }
    }
   ],
@@ -1400,11 +2412,35 @@
    {
     "patchline": {
      "source": [
+      "ingain",
+      0
+     ],
+     "destination": [
+      "ingain_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "ingain_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
       "pre",
       0
      ],
      "destination": [
-      "prem",
+      "pre_m",
       0
      ]
     }
@@ -1412,103 +2448,7 @@
    {
     "patchline": {
      "source": [
-      "prem",
-      0
-     ],
-     "destination": [
-      "gen",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "decay",
-      0
-     ],
-     "destination": [
-      "decaym",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "decaym",
-      0
-     ],
-     "destination": [
-      "gen",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "drift",
-      0
-     ],
-     "destination": [
-      "driftm",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "driftm",
-      0
-     ],
-     "destination": [
-      "gen",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "tone",
-      0
-     ],
-     "destination": [
-      "tonem",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "tonem",
-      0
-     ],
-     "destination": [
-      "gen",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "haze",
-      0
-     ],
-     "destination": [
-      "hazem",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "hazem",
+      "pre_m",
       0
      ],
      "destination": [
@@ -1524,7 +2464,7 @@
       0
      ],
      "destination": [
-      "wetm",
+      "wet_m",
       0
      ]
     }
@@ -1532,7 +2472,7 @@
    {
     "patchline": {
      "source": [
-      "wetm",
+      "wet_m",
       0
      ],
      "destination": [
@@ -1544,11 +2484,11 @@
    {
     "patchline": {
      "source": [
-      "character",
+      "decay",
       0
      ],
      "destination": [
-      "characterm",
+      "decay_m",
       0
      ]
     }
@@ -1556,7 +2496,139 @@
    {
     "patchline": {
      "source": [
-      "characterm",
+      "decay_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "drift",
+      0
+     ],
+     "destination": [
+      "drift_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "drift_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "tone",
+      0
+     ],
+     "destination": [
+      "tone_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "tone_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "volume",
+      0
+     ],
+     "destination": [
+      "volume_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "volume_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "character_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "hazesel",
+      0
+     ],
+     "destination": [
+      "hz_x",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "haze_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "hz_x",
+      0
+     ],
+     "destination": [
+      "haze_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "freeze_m",
       0
      ],
      "destination": [
@@ -1572,7 +2644,7 @@
       0
      ],
      "destination": [
-      "freezem",
+      "freeze_m",
       0
      ]
     }
@@ -1580,31 +2652,7 @@
    {
     "patchline": {
      "source": [
-      "freezem",
-      0
-     ],
-     "destination": [
-      "gen",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "hazefreeze",
-      0
-     ],
-     "destination": [
-      "hazefreezem",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "hazefreezem",
+      "infinite_m",
       0
      ],
      "destination": [
@@ -1620,7 +2668,7 @@
       0
      ],
      "destination": [
-      "infinitem",
+      "infinite_m",
       0
      ]
     }
@@ -1628,7 +2676,7 @@
    {
     "patchline": {
      "source": [
-      "infinitem",
+      "hazefreeze_m",
       0
      ],
      "destination": [
@@ -1640,11 +2688,11 @@
    {
     "patchline": {
      "source": [
-      "mono",
+      "hazefreeze",
       0
      ],
      "destination": [
-      "monom",
+      "hazefreeze_m",
       0
      ]
     }
@@ -1652,7 +2700,187 @@
    {
     "patchline": {
      "source": [
-      "monom",
+      "freeze",
+      0
+     ],
+     "destination": [
+      "freeze_sel",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "freeze_sel",
+      0
+     ],
+     "destination": [
+      "freeze_off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "freeze_off",
+      0
+     ],
+     "destination": [
+      "infinite",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "infinite",
+      0
+     ],
+     "destination": [
+      "infinite_sel",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "infinite_sel",
+      0
+     ],
+     "destination": [
+      "infinite_off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "infinite_off",
+      0
+     ],
+     "destination": [
+      "freeze",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "release",
+      0
+     ],
+     "destination": [
+      "rel_t",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "rel_t",
+      0
+     ],
+     "destination": [
+      "rel_0",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "rel_0",
+      0
+     ],
+     "destination": [
+      "freeze",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "rel_0",
+      0
+     ],
+     "destination": [
+      "infinite",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "rel_0",
+      0
+     ],
+     "destination": [
+      "hazefreeze",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "rel_0",
+      0
+     ],
+     "destination": [
+      "preset",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "preset",
+      0
+     ],
+     "destination": [
+      "pr_msg",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "pr_msg",
+      0
+     ],
+     "destination": [
+      "pr_line",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "pr_line",
+      0
+     ],
+     "destination": [
+      "morph",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "mixmode_m",
       0
      ],
      "destination": [
@@ -1664,11 +2892,11 @@
    {
     "patchline": {
      "source": [
-      "bpre",
+      "mixmode",
       0
      ],
      "destination": [
-      "bprem",
+      "mixmode_m",
       0
      ]
     }
@@ -1676,31 +2904,7 @@
    {
     "patchline": {
      "source": [
-      "bprem",
-      0
-     ],
-     "destination": [
-      "gen",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "bdecay",
-      0
-     ],
-     "destination": [
-      "bdecaym",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "bdecaym",
+      "iomode_m",
       0
      ],
      "destination": [
@@ -1712,11 +2916,11 @@
    {
     "patchline": {
      "source": [
-      "bdrift",
+      "iomode",
       0
      ],
      "destination": [
-      "bdriftm",
+      "iomode_m",
       0
      ]
     }
@@ -1724,31 +2928,7 @@
    {
     "patchline": {
      "source": [
-      "bdriftm",
-      0
-     ],
-     "destination": [
-      "gen",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "btone",
-      0
-     ],
-     "destination": [
-      "btonem",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "btonem",
+      "fxbypass_m",
       0
      ],
      "destination": [
@@ -1760,11 +2940,11 @@
    {
     "patchline": {
      "source": [
-      "bhaze",
+      "fxbypass",
       0
      ],
      "destination": [
-      "bhazem",
+      "fxbypass_m",
       0
      ]
     }
@@ -1772,7 +2952,7 @@
    {
     "patchline": {
      "source": [
-      "bhazem",
+      "trails_m",
       0
      ],
      "destination": [
@@ -1784,11 +2964,11 @@
    {
     "patchline": {
      "source": [
-      "bwet",
+      "trails",
       0
      ],
      "destination": [
-      "bwetm",
+      "trails_m",
       0
      ]
     }
@@ -1796,7 +2976,7 @@
    {
     "patchline": {
      "source": [
-      "bwetm",
+      "morph_m",
       0
      ],
      "destination": [
@@ -1812,7 +2992,7 @@
       0
      ],
      "destination": [
-      "morphm",
+      "morph_m",
       0
      ]
     }
@@ -1820,7 +3000,127 @@
    {
     "patchline": {
      "source": [
-      "morphm",
+      "bpre_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bpre",
+      0
+     ],
+     "destination": [
+      "bpre_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bwet_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bwet",
+      0
+     ],
+     "destination": [
+      "bwet_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bdecay_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bdecay",
+      0
+     ],
+     "destination": [
+      "bdecay_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bdrift_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bdrift",
+      0
+     ],
+     "destination": [
+      "bdrift_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "btone_m",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "btone",
+      0
+     ],
+     "destination": [
+      "btone_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bcharacter_m",
       0
      ],
      "destination": [
@@ -1836,7 +3136,7 @@
       0
      ],
      "destination": [
-      "bcharacterm",
+      "bcharacter_m",
       0
      ]
     }
@@ -1844,11 +3144,287 @@
    {
     "patchline": {
      "source": [
-      "bcharacterm",
+      "bhaze_m",
       0
      ],
      "destination": [
       "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bhazesel",
+      0
+     ],
+     "destination": [
+      "bhz_x",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bhz_x",
+      0
+     ],
+     "destination": [
+      "bhaze_m",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "pre",
+      0
+     ],
+     "destination": [
+      "st_pre",
+      1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "save",
+      0
+     ],
+     "destination": [
+      "st_pre",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "st_pre",
+      0
+     ],
+     "destination": [
+      "bpre",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "wet",
+      0
+     ],
+     "destination": [
+      "st_wet",
+      1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "save",
+      0
+     ],
+     "destination": [
+      "st_wet",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "st_wet",
+      0
+     ],
+     "destination": [
+      "bwet",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "decay",
+      0
+     ],
+     "destination": [
+      "st_decay",
+      1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "save",
+      0
+     ],
+     "destination": [
+      "st_decay",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "st_decay",
+      0
+     ],
+     "destination": [
+      "bdecay",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "drift",
+      0
+     ],
+     "destination": [
+      "st_drift",
+      1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "save",
+      0
+     ],
+     "destination": [
+      "st_drift",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "st_drift",
+      0
+     ],
+     "destination": [
+      "bdrift",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "tone",
+      0
+     ],
+     "destination": [
+      "st_tone",
+      1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "save",
+      0
+     ],
+     "destination": [
+      "st_tone",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "st_tone",
+      0
+     ],
+     "destination": [
+      "btone",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "character",
+      0
+     ],
+     "destination": [
+      "st_character",
+      1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "save",
+      0
+     ],
+     "destination": [
+      "st_character",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "st_character",
+      0
+     ],
+     "destination": [
+      "bcharacter",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "hazesel",
+      0
+     ],
+     "destination": [
+      "st_hazesel",
+      1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "save",
+      0
+     ],
+     "destination": [
+      "st_hazesel",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "st_hazesel",
+      0
+     ],
+     "destination": [
+      "bhazesel",
       0
      ]
     }
