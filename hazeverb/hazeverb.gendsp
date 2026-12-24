@@ -1,0 +1,158 @@
+{
+ "patcher": {
+  "fileversion": 1,
+  "appversion": {
+   "major": 8,
+   "minor": 5,
+   "revision": 0,
+   "architecture": "x64",
+   "modernui": 1
+  },
+  "classnamespace": "dsp.gen",
+  "rect": [
+   60,
+   90,
+   900,
+   760
+  ],
+  "boxes": [
+   {
+    "box": {
+     "id": "in1",
+     "maxclass": "newobj",
+     "patching_rect": [
+      20,
+      20,
+      40,
+      22
+     ],
+     "numinlets": 0,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "in 1"
+    }
+   },
+   {
+    "box": {
+     "id": "in2",
+     "maxclass": "newobj",
+     "patching_rect": [
+      300,
+      20,
+      40,
+      22
+     ],
+     "numinlets": 0,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "in 2"
+    }
+   },
+   {
+    "box": {
+     "id": "code",
+     "maxclass": "codebox",
+     "patching_rect": [
+      20,
+      60,
+      820,
+      600
+     ],
+     "numinlets": 2,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "code": "// Ambient reverb: pre-delay, granular \"haze\", 8-line feedback delay network, tone.\nallpass_coef() { return 0.62; }\nxfade(a, b, t) { return a + (b - a) * t; }\n\nParam pre(0.2, min=0, max=1);\nParam decay(0.6, min=0, max=1);\nParam drift(0.25, min=0, max=1);\nParam tone(0.5, min=0, max=1);\nParam haze(0, min=0, max=1);\nParam wet(0.4, min=0, max=1);\nParam character(0, min=0, max=3);\nParam freeze(0, min=0, max=1);\nParam hazefreeze(0, min=0, max=1);\n\nDelay predl(samplerate), predr(samplerate);\nDelay apl1(samplerate), apl2(samplerate), apr1(samplerate), apr2(samplerate);\nDelay d1(samplerate), d2(samplerate), d3(samplerate), d4(samplerate);\nDelay d5(samplerate), d6(samplerate), d7(samplerate), d8(samplerate);\nData grains(384000);\nData gstart(8), gage(8), glen(8), grate(8), gpan(8);\n\nHistory wpos(0), lfo1(0), lfo2(0), wobble(0);\nHistory lp1(0), lp2(0), lp3(0), lp4(0), lp5(0), lp6(0), lp7(0), lp8(0);\nHistory env(0), tl(0), tr(0), hl(0), hr(0), frz(0), sm_pre(0.2), sm_wet(0.4);\n\nfrz = frz + 0.002 * (freeze - frz);\nsm_pre = sm_pre + 0.0005 * (pre - sm_pre);\nsm_wet = sm_wet + 0.002 * (wet - sm_wet);\n\n// Character: damping, drift drate, grain length (s), grain playback drate\ndamp = 0.65; drate = 0.35; gsize = 0.14; gpitch = 1;\nif (character >= 0.5) { damp = 0.35; drate = 0.15; gsize = 0.24; gpitch = 0.5; }\nif (character >= 1.5) { damp = 0.85; drate = 0.9; gsize = 0.07; gpitch = 2; }\nif (character >= 2.5) { damp = 0.5; drate = 0.22; gsize = 0.32; gpitch = 1; }\n\n// Haze: record the input, replay short windowed grains from the past\nn = 384000;\nspan = min(2 * samplerate, n);\nif (hazefreeze < 0.5) {\n    poke(grains, (in1 + in2) * 0.5, wpos);\n    wpos = (wpos + 1) % span;\n}\ngl = 0; gr = 0;\nfor (i = 0; i < 8; i += 1) {\n    age = peek(gage, i);\n    glength = peek(glen, i);\n    if (age >= glength) {\n        glength = floor(gsize * samplerate * (1 + 0.5 * noise()));\n        r = gpitch;\n        if (noise() > 0.4) { r = 1; }\n        poke(glen, glength, i);\n        poke(grate, r, i);\n        poke(gstart, floor((noise() * 0.5 + 0.5) * (span - 1)), i);\n        poke(gpan, noise() * 0.5 + 0.5, i);\n        age = floor((noise() * 0.5 + 0.5) * glength * 0.3);\n    }\n    pos = wrap(peek(gstart, i) + age * peek(grate, i), 0, span);\n    win = 0.5 - 0.5 * cos(twopi * age / glength);\n    g = peek(grains, pos, interp=\"linear\") * win;\n    pn = peek(gpan, i);\n    gl += g * (1 - pn);\n    gr += g * pn;\n    poke(gage, age + 1, i);\n}\nxl = xfade(in1, gl * 0.7, haze);\nxr = xfade(in2, gr * 0.7, haze);\n\n// Pre-delay, up to 250 ms\npt = max(1, sm_pre * 0.25 * samplerate);\npl = predl.read(pt, interp=\"linear\");\npr = predr.read(pt, interp=\"linear\");\npredl.write(xl);\npredr.write(xr);\n\n// Input diffusion\nk = allpass_coef();\na = apl1.read(0.0047 * samplerate);\nu = pl - k * a; apl1.write(u); pl = a + k * u;\na = apl2.read(0.0113 * samplerate);\nu = pl - k * a; apl2.write(u); pl = a + k * u;\na = apr1.read(0.0059 * samplerate);\nu = pr - k * a; apr1.write(u); pr = a + k * u;\na = apr2.read(0.0131 * samplerate);\nu = pr - k * a; apr2.write(u); pr = a + k * u;\n\n// Drift: slow wow plus filtered random flutter on the delay times\nlfo1 = (lfo1 + drate / samplerate) % 1;\nlfo2 = (lfo2 + drate * 1.37 / samplerate) % 1;\nwobble = wobble + 0.0008 * (noise() - wobble);\ndepth = drift * 0.0018 * samplerate;\nm1 = sin(twopi * lfo1) * depth;\nm2 = sin(twopi * lfo2) * depth;\nm3 = wobble * depth * 6;\n\nt1 = 0.0297 * samplerate; t2 = 0.0371 * samplerate;\nt3 = 0.0411 * samplerate; t4 = 0.0437 * samplerate;\nt5 = 0.0533 * samplerate; t6 = 0.0617 * samplerate;\nt7 = 0.0719 * samplerate; t8 = 0.0797 * samplerate;\n\ns1 = d1.read(t1 + m1, interp=\"linear\");\ns2 = d2.read(t2 + m2, interp=\"linear\");\ns3 = d3.read(t3 - m1, interp=\"linear\");\ns4 = d4.read(t4 - m2, interp=\"linear\");\ns5 = d5.read(t5 + m3, interp=\"linear\");\ns6 = d6.read(t6 - m3, interp=\"linear\");\ns7 = d7.read(t7 + m1, interp=\"linear\");\ns8 = d8.read(t8 + m2, interp=\"linear\");\n\n// Damping (opened up while frozen so the tail does not fade)\nc = xfade(damp, 1, frz);\nlp1 = lp1 + c * (s1 - lp1); lp2 = lp2 + c * (s2 - lp2);\nlp3 = lp3 + c * (s3 - lp3); lp4 = lp4 + c * (s4 - lp4);\nlp5 = lp5 + c * (s5 - lp5); lp6 = lp6 + c * (s6 - lp6);\nlp7 = lp7 + c * (s7 - lp7); lp8 = lp8 + c * (s8 - lp8);\n\n// Decay time 0.4 s to 40 s\nrt = 0.4 * pow(100, decay) * samplerate;\nq1 = lp1 * xfade(pow(0.001, t1 / rt), 1, frz);\nq2 = lp2 * xfade(pow(0.001, t2 / rt), 1, frz);\nq3 = lp3 * xfade(pow(0.001, t3 / rt), 1, frz);\nq4 = lp4 * xfade(pow(0.001, t4 / rt), 1, frz);\nq5 = lp5 * xfade(pow(0.001, t5 / rt), 1, frz);\nq6 = lp6 * xfade(pow(0.001, t6 / rt), 1, frz);\nq7 = lp7 * xfade(pow(0.001, t7 / rt), 1, frz);\nq8 = lp8 * xfade(pow(0.001, t8 / rt), 1, frz);\n\n// 8x8 Hadamard feedback matrix\na1 = q1 + q2; a2 = q1 - q2; a3 = q3 + q4; a4 = q3 - q4;\na5 = q5 + q6; a6 = q5 - q6; a7 = q7 + q8; a8 = q7 - q8;\nb1 = a1 + a3; b2 = a2 + a4; b3 = a1 - a3; b4 = a2 - a4;\nb5 = a5 + a7; b6 = a6 + a8; b7 = a5 - a7; b8 = a6 - a8;\nh = 0.35355339;\nfeed = 0.5 * (1 - frz);\nd1.write(fixdenorm((b1 + b5) * h + pl * feed));\nd2.write(fixdenorm((b2 + b6) * h + pr * feed));\nd3.write(fixdenorm((b3 + b7) * h + pl * feed));\nd4.write(fixdenorm((b4 + b8) * h + pr * feed));\nd5.write(fixdenorm((b1 - b5) * h - pl * feed));\nd6.write(fixdenorm((b2 - b6) * h - pr * feed));\nd7.write(fixdenorm((b3 - b7) * h + pl * feed));\nd8.write(fixdenorm((b4 - b8) * h + pr * feed));\n\nwl = (s1 + s3 + s5 + s7) * 0.5;\nwr = (s2 + s4 + s6 + s8) * 0.5;\n\n// Tone: left of centre = lowpass that closes as the tail fades,\n// right of centre = gentle low cut\nlevel = abs(wl) + abs(wr);\ncoef = 0.0002;\nif (level > env) { coef = 0.01; }\nenv = env + coef * (level - env);\ndark = clamp((0.5 - tone) * 2, 0, 1);\nopenness = clamp(sqrt(env * 6), 0, 1);\ncutoff = xfade(18000, 250 + 9000 * openness, dark);\nlc = 1 - exp(-twopi * min(cutoff, samplerate * 0.45) / samplerate);\ntl = tl + lc * (wl - tl);\ntr = tr + lc * (wr - tr);\nwl = xfade(wl, tl, clamp(dark * 4, 0, 1));\nwr = xfade(wr, tr, clamp(dark * 4, 0, 1));\nthin = clamp((tone - 0.5) * 2, 0, 1);\nhc = 1 - exp(-twopi * (20 + 380 * thin) / samplerate);\nhl = hl + hc * (wl - hl);\nhr = hr + hc * (wr - hr);\nwl = wl - hl * thin;\nwr = wr - hr * thin;\n\nout1 = clamp(in1 * cos(sm_wet * halfpi) + wl * sin(sm_wet * halfpi), -1, 1);\nout2 = clamp(in2 * cos(sm_wet * halfpi) + wr * sin(sm_wet * halfpi), -1, 1);\n",
+     "fontname": "Menlo",
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "o1",
+     "maxclass": "newobj",
+     "patching_rect": [
+      20,
+      680,
+      50,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "out 1"
+    }
+   },
+   {
+    "box": {
+     "id": "o2",
+     "maxclass": "newobj",
+     "patching_rect": [
+      300,
+      680,
+      50,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "out 2"
+    }
+   }
+  ],
+  "lines": [
+   {
+    "patchline": {
+     "source": [
+      "in1",
+      0
+     ],
+     "destination": [
+      "code",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "in2",
+      0
+     ],
+     "destination": [
+      "code",
+      1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "code",
+      0
+     ],
+     "destination": [
+      "o1",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "code",
+      1
+     ],
+     "destination": [
+      "o2",
+      0
+     ]
+    }
+   }
+  ]
+ }
+}

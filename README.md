@@ -21,3 +21,7 @@ Needs an internet connection: the MediaPipe library and model load from the web.
 Test the hand math with `node theremin/test.js`.
 
 Approach based on lysdexic-audio/jweb-hands-gesture-recognizer (MediaPipe in `jweb`).
+
+## hazeverb
+
+Ambient reverb with a granular layer. See `hazeverb/README.md`.
