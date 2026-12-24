@@ -12,8 +12,8 @@
   "rect": [
    60,
    90,
-   900,
-   420
+   1000,
+   620
   ],
   "boxes": [
    {
@@ -387,10 +387,10 @@
        "parameter_initial_enable": 1,
        "parameter_type": 2,
        "parameter_enum": [
-        "amber",
-        "ink",
-        "sand",
-        "tide"
+        "sunset",
+        "night",
+        "desert",
+        "ocean"
        ],
        "parameter_mmax": 3,
        "parameter_initial": [
@@ -534,6 +534,555 @@
    },
    {
     "box": {
+     "id": "infinite",
+     "maxclass": "live.text",
+     "patching_rect": [
+      710,
+      95,
+      115,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "text": "infinite decay",
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "infinite",
+       "parameter_shortname": "infinite",
+       "parameter_initial_enable": 1,
+       "parameter_type": 2,
+       "parameter_enum": [
+        "off",
+        "on"
+       ],
+       "parameter_mmax": 1,
+       "parameter_initial": [
+        0
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "infinite",
+     "texton": "infinite decay"
+    }
+   },
+   {
+    "box": {
+     "id": "infinitem",
+     "maxclass": "newobj",
+     "patching_rect": [
+      710,
+      205,
+      110,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend infinite"
+    }
+   },
+   {
+    "box": {
+     "id": "mono",
+     "maxclass": "live.text",
+     "patching_rect": [
+      835,
+      130,
+      115,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "text": "mono input",
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "mono",
+       "parameter_shortname": "mono",
+       "parameter_initial_enable": 1,
+       "parameter_type": 2,
+       "parameter_enum": [
+        "off",
+        "on"
+       ],
+       "parameter_mmax": 1,
+       "parameter_initial": [
+        0
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "mono",
+     "texton": "mono input"
+    }
+   },
+   {
+    "box": {
+     "id": "monom",
+     "maxclass": "newobj",
+     "patching_rect": [
+      835,
+      205,
+      110,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend mono"
+    }
+   },
+   {
+    "box": {
+     "id": "blab",
+     "maxclass": "comment",
+     "patching_rect": [
+      20,
+      330,
+      700,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "Preset B (morph blends from the top row to this one)"
+    }
+   },
+   {
+    "box": {
+     "id": "bpre",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      20,
+      360,
+      50,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bpre",
+       "parameter_shortname": "bpre",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.4
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bpre"
+    }
+   },
+   {
+    "box": {
+     "id": "bprem",
+     "maxclass": "newobj",
+     "patching_rect": [
+      20,
+      440,
+      68,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bpre"
+    }
+   },
+   {
+    "box": {
+     "id": "bdecay",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      90,
+      360,
+      50,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bdecay",
+       "parameter_shortname": "bdecay",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.85
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bdecay"
+    }
+   },
+   {
+    "box": {
+     "id": "bdecaym",
+     "maxclass": "newobj",
+     "patching_rect": [
+      90,
+      440,
+      68,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bdecay"
+    }
+   },
+   {
+    "box": {
+     "id": "bdrift",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      160,
+      360,
+      50,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bdrift",
+       "parameter_shortname": "bdrift",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.5
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bdrift"
+    }
+   },
+   {
+    "box": {
+     "id": "bdriftm",
+     "maxclass": "newobj",
+     "patching_rect": [
+      160,
+      440,
+      68,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bdrift"
+    }
+   },
+   {
+    "box": {
+     "id": "btone",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      230,
+      360,
+      50,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "btone",
+       "parameter_shortname": "btone",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.2
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "btone"
+    }
+   },
+   {
+    "box": {
+     "id": "btonem",
+     "maxclass": "newobj",
+     "patching_rect": [
+      230,
+      440,
+      68,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend btone"
+    }
+   },
+   {
+    "box": {
+     "id": "bhaze",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      300,
+      360,
+      50,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bhaze",
+       "parameter_shortname": "bhaze",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.7
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bhaze"
+    }
+   },
+   {
+    "box": {
+     "id": "bhazem",
+     "maxclass": "newobj",
+     "patching_rect": [
+      300,
+      440,
+      68,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bhaze"
+    }
+   },
+   {
+    "box": {
+     "id": "bwet",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      370,
+      360,
+      50,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bwet",
+       "parameter_shortname": "bwet",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.6
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bwet"
+    }
+   },
+   {
+    "box": {
+     "id": "bwetm",
+     "maxclass": "newobj",
+     "patching_rect": [
+      370,
+      440,
+      68,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bwet"
+    }
+   },
+   {
+    "box": {
+     "id": "morph",
+     "maxclass": "live.dial",
+     "patching_rect": [
+      440,
+      360,
+      50,
+      48
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "morph",
+       "parameter_shortname": "morph",
+       "parameter_initial_enable": 1,
+       "parameter_type": 0,
+       "parameter_mmin": 0.0,
+       "parameter_mmax": 1.0,
+       "parameter_unitstyle": 1,
+       "parameter_initial": [
+        0.0
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "morph"
+    }
+   },
+   {
+    "box": {
+     "id": "morphm",
+     "maxclass": "newobj",
+     "patching_rect": [
+      440,
+      440,
+      68,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend morph"
+    }
+   },
+   {
+    "box": {
+     "id": "bcharacter",
+     "maxclass": "live.tab",
+     "patching_rect": [
+      530,
+      370,
+      240,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      ""
+     ],
+     "num_lines_patching": 1,
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "bcharacter",
+       "parameter_shortname": "bcharacter",
+       "parameter_initial_enable": 1,
+       "parameter_type": 2,
+       "parameter_enum": [
+        "sunset",
+        "night",
+        "desert",
+        "ocean"
+       ],
+       "parameter_mmax": 3,
+       "parameter_initial": [
+        3
+       ]
+      }
+     },
+     "parameter_enable": 1,
+     "varname": "bcharacter"
+    }
+   },
+   {
+    "box": {
+     "id": "bcharacterm",
+     "maxclass": "newobj",
+     "patching_rect": [
+      530,
+      440,
+      130,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "prepend bcharacter"
+    }
+   },
+   {
+    "box": {
      "id": "adc",
      "maxclass": "ezadc~",
      "patching_rect": [
@@ -621,6 +1170,43 @@
       "bang"
      ],
      "text": "sfplay~ 2"
+    }
+   },
+   {
+    "box": {
+     "id": "cc",
+     "maxclass": "newobj",
+     "patching_rect": [
+      530,
+      480,
+      60,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "text": "ctlin 11"
+    }
+   },
+   {
+    "box": {
+     "id": "ccs",
+     "maxclass": "newobj",
+     "patching_rect": [
+      530,
+      510,
+      90,
+      22
+     ],
+     "numinlets": 6,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "scale 0 127 0. 1."
     }
    },
    {
@@ -858,6 +1444,246 @@
    {
     "patchline": {
      "source": [
+      "infinite",
+      0
+     ],
+     "destination": [
+      "infinitem",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "infinitem",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "mono",
+      0
+     ],
+     "destination": [
+      "monom",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "monom",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bpre",
+      0
+     ],
+     "destination": [
+      "bprem",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bprem",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bdecay",
+      0
+     ],
+     "destination": [
+      "bdecaym",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bdecaym",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bdrift",
+      0
+     ],
+     "destination": [
+      "bdriftm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bdriftm",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "btone",
+      0
+     ],
+     "destination": [
+      "btonem",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "btonem",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bhaze",
+      0
+     ],
+     "destination": [
+      "bhazem",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bhazem",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bwet",
+      0
+     ],
+     "destination": [
+      "bwetm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bwetm",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "morph",
+      0
+     ],
+     "destination": [
+      "morphm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "morphm",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bcharacter",
+      0
+     ],
+     "destination": [
+      "bcharacterm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "bcharacterm",
+      0
+     ],
+     "destination": [
+      "gen",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
       "adc",
       0
      ],
@@ -936,6 +1762,30 @@
      "destination": [
       "gen",
       1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "cc",
+      0
+     ],
+     "destination": [
+      "ccs",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "ccs",
+      0
+     ],
+     "destination": [
+      "morph",
+      0
      ]
     }
    },
