@@ -21,3 +21,13 @@ Not included: momentary holds, CC 64/79 (hold and assign), stored heel/toe
 expression mapping (CC 1 sweeps current to preset), true relay bypass.
 
 `hazeverb.genexpr` is a readable copy of the code inside `hazeverb.gendsp`.
+
+## Tests
+
+    python3 -m unittest discover -s tests     # from this folder; needs Python 3 and gcc
+    python3 tools/build_patches.py            # after editing the DSP or the layout
+
+The sound tests run a C translation of `hazeverb.genexpr`, and the layout tests read
+the patch files. Neither runs Max, so open the patch once after a change.
+If you change the layout in Max, copy it into `tools/build_patches.py`, or the next
+rebuild will overwrite it.
