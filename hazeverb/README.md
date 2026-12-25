@@ -27,7 +27,7 @@ expression mapping (CC 1 sweeps current to preset), true relay bypass.
     python3 -m unittest discover -s tests     # from this folder; needs Python 3 and gcc
     python3 tools/build_patches.py            # after editing the DSP or the layout
 
-The sound tests run a C translation of `hazeverb.genexpr`, and the layout tests read
+The tests use `../shared`, so keep the repo folders together. The sound tests run a C translation of `hazeverb.genexpr`, and the layout tests read
 the patch files. Neither runs Max, so open the patch once after a change.
 If you change the layout in Max, copy it into `tools/build_patches.py`, or the next
 rebuild will overwrite it.

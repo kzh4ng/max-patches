@@ -2,7 +2,7 @@
 import json
 import os
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
-root=os.environ.get("HAZEVERB_OUT",SRC)
+root=os.environ.get("PATCH_OUT",SRC)
 code=open(os.path.join(SRC,"hazeverb.genexpr")).read()
 CH=["sunset","night","desert","ocean"]; HZ=["off","low","medium","high","full"]
 
@@ -175,8 +175,8 @@ HEADS={"h_sound":"SOUND","h_hold":"HOLD","h_preset":"SAVED PRESET (morph moves t
        "l_audio":"audio","l_file":"file"}
 def build(name,extra_b,extra_l,view):
     bx=copy.deepcopy(boxes+extra_b)
-    for i,t in HEADS.items():
-        if i in view: bx.append(B(i,"comment",0,0,10,10,1,0,t,fontface=1,hidden=1))
+    for k,(i,t) in enumerate(HEADS.items()):
+        if i in view: bx.append(B(i,"comment",960,1160+k*26,300,22,1,0,t,fontface=1))
     for b in bx:
         b=b["box"]
         if b["id"] in view: b["presentation"]=1; b["presentation_rect"]=view[b["id"]]

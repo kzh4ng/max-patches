@@ -1,0 +1,158 @@
+{
+ "patcher": {
+  "fileversion": 1,
+  "appversion": {
+   "major": 8,
+   "minor": 5,
+   "revision": 0,
+   "architecture": "x64",
+   "modernui": 1
+  },
+  "classnamespace": "dsp.gen",
+  "rect": [
+   40,
+   70,
+   900,
+   760
+  ],
+  "boxes": [
+   {
+    "box": {
+     "id": "in1",
+     "maxclass": "newobj",
+     "patching_rect": [
+      20,
+      20,
+      40,
+      22
+     ],
+     "numinlets": 0,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "in 1"
+    }
+   },
+   {
+    "box": {
+     "id": "in2",
+     "maxclass": "newobj",
+     "patching_rect": [
+      300,
+      20,
+      40,
+      22
+     ],
+     "numinlets": 0,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "text": "in 2"
+    }
+   },
+   {
+    "box": {
+     "id": "code",
+     "maxclass": "codebox",
+     "patching_rect": [
+      20,
+      60,
+      820,
+      600
+     ],
+     "numinlets": 2,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      ""
+     ],
+     "code": "// Random-clock vibrato/chorus with an envelope-driven low-pass filter.\n// in > preamp > anti-alias filter > clocked delay > low-pass gate > mix > volume\n//            \\-> envelope follower -------------------^\n// random steps > damp > depth > delay clock\nxfade(a, b, t) { return a + (b - a) * t; }\n// leaves normal levels alone and only rounds off peaks\nsoft(y) {\n    a = abs(y);\n    z = y;\n    if (a > 0.7) { z = sign(y) * (0.7 + 0.3 * tanh((a - 0.7) / 0.3)); }\n    return z;\n}\n\nParam p_rate(0.5, min=0, max=1);\nParam p_damp(0.5, min=0, max=1);\nParam p_depth(0.5, min=0, max=1);\nParam p_lpg(0.6, min=0, max=1);\nParam p_mix(1, min=0, max=1);\nParam volume(0.5, min=0, max=1);\nParam boost(1, min=0, max=1);\nParam pad(1, min=0, max=1);\nParam lpgadj(0.5, min=0, max=1);\nParam hiss(0.25, min=0, max=1);\nParam iomode(1, min=0, max=2);\nParam fxbypass(0, min=0, max=1);\n\nDelay linel(samplerate), liner(samplerate);\nDelay clkl(samplerate), clkr(samplerate);\n\nHistory sm_depth(0.5), sm_lpg(0.6), sm_mix(1), sm_vol(0.5), sm_gain(1), sm_adj(0.5), sm_hiss(0.25), sm_byp(0);\nHistory phl(0), phr(0), goall(1), goalr(1), stepl(0), stepr(0);\nHistory i1l(0), i2l(0), i1r(0), i2r(0);\nHistory dl(0), dr(0), envl(0), envr(0);\nHistory aal1(0), aal2(0), aar1(0), aar2(0);\nHistory vfl1(0), vfl2(0), vfr1(0), vfr2(0);\n\n// Every state value is worked out in a local first and stored once\nkdepth = sm_depth + 0.001 * (p_depth - sm_depth); sm_depth = kdepth;\nklpg = sm_lpg + 0.001 * (p_lpg - sm_lpg); sm_lpg = klpg;\nkmix = sm_mix + 0.002 * (p_mix - sm_mix); sm_mix = kmix;\nkvol = sm_vol + 0.002 * (volume - sm_vol); sm_vol = kvol;\nkadj = sm_adj + 0.001 * (lpgadj - sm_adj); sm_adj = kadj;\nkhiss = sm_hiss + 0.001 * (hiss - sm_hiss); sm_hiss = khiss;\nkbyp = sm_byp + 0.002 * (fxbypass - sm_byp); sm_byp = kbyp;\n// boost is +6 dB, pad is -6 dB; both on is unity\nkgain = sm_gain + 0.002 * ((1 + boost) * (1 - 0.5 * pad) - sm_gain); sm_gain = kgain;\n\nsrcl = in1;\nsrcr = in2;\nif (iomode < 0.5) {\n    srcl = (in1 + in2) * 0.5;\n    srcr = srcl;\n}\nprel = soft(srcl * kgain);\nprer = soft(srcr * kgain);\n\n// RATE: random steps at random times, averaging 4 s down to 40 ms apart\nadv = 1 / (4 * pow(0.01, p_rate) * samplerate);\nnpl = phl + adv;\nif (npl >= goall) {\n    npl = 0;\n    stepl = noise();\n    goall = 1 + 0.75 * noise();\n}\nphl = npl;\nnpr = phr + adv;\nif (npr >= goalr) {\n    npr = 0;\n    stepr = noise();\n    goalr = 1 + 0.75 * noise();\n}\nphr = npr;\n\n// DAMP: how slowly each step is reached, 3 ms to 3 s\nslew = 1 - exp(-1 / (0.003 * pow(1000, p_damp) * samplerate));\ng1l = i1l + slew * (stepl - i1l); i1l = g1l;\ng2l = i2l + slew * (g1l - i2l); i2l = g2l;\ng1r = i1r + slew * (stepr - i1r); i1r = g1r;\ng2r = i2r + slew * (g1r - i2r); i2r = g2r;\nmodl = g2l;\nmodr = g2l;\nif (iomode > 1.5) { modr = g2r; }\n\n// DEPTH: how far the clock moves, weighted toward subtle, 0.35 octave at most\nspan = 0.35 * kdepth * kdepth;\ncl = pow(2, span * modl);\ncr = pow(2, span * modr);\n\n// The delay has a fixed number of stages, so its time follows from every clock\n// tick since the sample went in: d(delay)/dt = 1 - clock now / clock then.\n// A clock step bends the pitch for one delay length, then it settles back.\nbase = 0.028 * samplerate;\noldl = clkl.read(max(dl, 1), interp=\"linear\");\noldr = clkr.read(max(dr, 1), interp=\"linear\");\nif (oldl < 0.1) { oldl = cl; }\nif (oldr < 0.1) { oldr = cr; }\nndl = dl + 1 - cl / oldl + 0.00002 * (base / cl - dl);\nndr = dr + 1 - cr / oldr + 0.00002 * (base / cr - dr);\nif (dl < 1) { ndl = base / cl; }\nif (dr < 1) { ndr = base / cr; }\nndl = clamp(ndl, 1, samplerate * 0.2);\nndr = clamp(ndr, 1, samplerate * 0.2);\ndl = ndl;\ndr = ndr;\nclkl.write(cl);\nclkr.write(cr);\n\n// Fixed anti-aliasing filter, 2-pole at 6.5 kHz\nfa = tan(halfpi * 2 * min(6500, samplerate * 0.4) / samplerate);\na1 = 1 / (1 + fa * (fa + 1.4142));\na2 = fa * a1;\na3 = fa * a2;\nv3 = prel - aal2;\nv1 = a1 * aal1 + a2 * v3;\naaol = aal2 + a2 * aal1 + a3 * v3;\naal1 = 2 * v1 - aal1;\naal2 = 2 * aaol - aal2;\nv3 = prer - aar2;\nv1 = a1 * aar1 + a2 * v3;\naaor = aar2 + a2 * aar1 + a3 * v3;\naar1 = 2 * v1 - aar1;\naar2 = 2 * aaor - aar2;\n\nwetl = linel.read(ndl, interp=\"linear\");\nwetr = liner.read(ndr, interp=\"linear\");\nlinel.write(aaol);\nliner.write(aaor);\nwetl = wetl + khiss * 0.004 * noise();\nwetr = wetr + khiss * 0.004 * noise();\n\n// Envelope of the input: 3 ms attack, 150 ms release\natt = 1 - exp(-1 / (0.003 * samplerate));\nrel = 1 - exp(-1 / (0.15 * samplerate));\nlvl = abs(prel);\nco = rel;\nif (lvl > envl) { co = att; }\nnel = envl + co * (lvl - envl);\nenvl = nel;\nlvl = abs(prer);\nco = rel;\nif (lvl > envr) { co = att; }\nner = envr + co * (lvl - envr);\nenvr = ner;\n\n// LPG: the envelope opens a 2-pole low-pass up from its resting frequency\nrest = 80 * pow(15, kadj);\ntop = min(12000, samplerate * 0.4);\nfcl = rest * pow(top / rest, 1 - exp(-7 * klpg * nel));\nfcr = rest * pow(top / rest, 1 - exp(-7 * klpg * ner));\nfa = tan(halfpi * 2 * fcl / samplerate);\na1 = 1 / (1 + fa * (fa + 1.4142));\na2 = fa * a1;\na3 = fa * a2;\nv3 = wetl - vfl2;\nv1 = a1 * vfl1 + a2 * v3;\nlowl = vfl2 + a2 * vfl1 + a3 * v3;\nvfl1 = 2 * v1 - vfl1;\nvfl2 = 2 * lowl - vfl2;\nfa = tan(halfpi * 2 * fcr / samplerate);\na1 = 1 / (1 + fa * (fa + 1.4142));\na2 = fa * a1;\na3 = fa * a2;\nv3 = wetr - vfr2;\nv1 = a1 * vfr1 + a2 * v3;\nlowr = vfr2 + a2 * vfr1 + a3 * v3;\nvfr1 = 2 * v1 - vfr1;\nvfr2 = 2 * lowr - vfr2;\n\n// Volume: unity at noon, +12 dB at full\namp = 4 * kvol * kvol;\nyl = xfade(prel, lowl, kmix) * amp;\nyr = xfade(prer, lowr, kmix) * amp;\nif (iomode < 0.5) { yr = yl; }\nout1 = clamp(xfade(yl, in1, kbyp), -1, 1);\nout2 = clamp(xfade(yr, in2, kbyp), -1, 1);\n",
+     "fontname": "Menlo",
+     "fontsize": 11
+    }
+   },
+   {
+    "box": {
+     "id": "o1",
+     "maxclass": "newobj",
+     "patching_rect": [
+      20,
+      680,
+      50,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "out 1"
+    }
+   },
+   {
+    "box": {
+     "id": "o2",
+     "maxclass": "newobj",
+     "patching_rect": [
+      300,
+      680,
+      50,
+      22
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "out 2"
+    }
+   }
+  ],
+  "lines": [
+   {
+    "patchline": {
+     "source": [
+      "in1",
+      0
+     ],
+     "destination": [
+      "code",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "in2",
+      0
+     ],
+     "destination": [
+      "code",
+      1
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "code",
+      0
+     ],
+     "destination": [
+      "o1",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "code",
+      1
+     ],
+     "destination": [
+      "o2",
+      0
+     ]
+    }
+   }
+  ]
+ }
+}

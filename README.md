@@ -25,3 +25,14 @@ Approach based on lysdexic-audio/jweb-hands-gesture-recognizer (MediaPipe in `jw
 ## hazeverb
 
 Ambient reverb with a granular layer. See `hazeverb/README.md`.
+
+## undertow
+
+Random-drift vibrato and chorus with a low-pass gate. See `undertow/README.md`.
+
+## Tests
+
+    python3 -m unittest discover -s hazeverb/tests
+    python3 -m unittest discover -s undertow/tests
+
+Need Python 3 and gcc. Common test code is in `shared/`.

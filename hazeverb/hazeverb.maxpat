@@ -3317,16 +3317,15 @@
      "id": "h_sound",
      "maxclass": "comment",
      "patching_rect": [
-      0,
-      0,
-      10,
-      10
+      960,
+      1160,
+      300,
+      22
      ],
      "numinlets": 1,
      "numoutlets": 0,
      "text": "SOUND",
      "fontface": 1,
-     "hidden": 1,
      "presentation": 1,
      "presentation_rect": [
       16,
@@ -3341,16 +3340,15 @@
      "id": "h_hold",
      "maxclass": "comment",
      "patching_rect": [
-      0,
-      0,
-      10,
-      10
+      960,
+      1186,
+      300,
+      22
      ],
      "numinlets": 1,
      "numoutlets": 0,
      "text": "HOLD",
      "fontface": 1,
-     "hidden": 1,
      "presentation": 1,
      "presentation_rect": [
       16,
@@ -3365,16 +3363,15 @@
      "id": "h_preset",
      "maxclass": "comment",
      "patching_rect": [
-      0,
-      0,
-      10,
-      10
+      960,
+      1212,
+      300,
+      22
      ],
      "numinlets": 1,
      "numoutlets": 0,
      "text": "SAVED PRESET (morph moves toward it)",
      "fontface": 1,
-     "hidden": 1,
      "presentation": 1,
      "presentation_rect": [
       16,
@@ -3389,16 +3386,15 @@
      "id": "h_setup",
      "maxclass": "comment",
      "patching_rect": [
-      0,
-      0,
-      10,
-      10
+      960,
+      1238,
+      300,
+      22
      ],
      "numinlets": 1,
      "numoutlets": 0,
      "text": "SETUP",
      "fontface": 1,
-     "hidden": 1,
      "presentation": 1,
      "presentation_rect": [
       16,
@@ -3413,16 +3409,15 @@
      "id": "l_audio",
      "maxclass": "comment",
      "patching_rect": [
-      0,
-      0,
-      10,
-      10
+      960,
+      1264,
+      300,
+      22
      ],
      "numinlets": 1,
      "numoutlets": 0,
      "text": "audio",
      "fontface": 1,
-     "hidden": 1,
      "presentation": 1,
      "presentation_rect": [
       16,
@@ -3437,16 +3432,15 @@
      "id": "l_file",
      "maxclass": "comment",
      "patching_rect": [
-      0,
-      0,
-      10,
-      10
+      960,
+      1290,
+      300,
+      22
      ],
      "numinlets": 1,
      "numoutlets": 0,
      "text": "file",
      "fontface": 1,
-     "hidden": 1,
      "presentation": 1,
      "presentation_rect": [
       156,
