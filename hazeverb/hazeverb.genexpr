@@ -255,6 +255,10 @@ retl = (s1 + s3 + s5 + s7) * 0.5 + pl * early;
 retr = (s2 + s4 + s6 + s8) * 0.5 + pr * early;
 
 // Mix modes: 0 dry/wet, 1 send, 2 wet send
+// declared here so they are still visible after the if/else
+fxl = 0;
+fxr = 0;
+tail = 1;
 if (mixmode < 0.5) {
     fxl = dirl * cos(sm_wet * halfpi) + retl * sin(sm_wet * halfpi);
     fxr = dirr * cos(sm_wet * halfpi) + retr * sin(sm_wet * halfpi);
