@@ -142,3 +142,8 @@ build("undertow-m4l.maxpat",
      B("l_m4l", "comment", 260, 320, 500, 40, 1, 0,
        "Max for Live: paste into a blank Max Audio Effect, replacing its plugin~ and plugout~, and turn on Open in Presentation.")],
     [L("pin", 0, "gen", 0), L("pin", 1, "gen", 1), L("gen", 0, "pout", 0), L("gen", 1, "pout", 1)], layout_device(), 320, 200)
+
+import sys
+sys.path.insert(0, os.path.join(SRC, "..", "shared"))
+import amxd
+amxd.build(os.environ.get("PATCH_OUT", SRC), "undertow")

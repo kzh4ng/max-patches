@@ -1,5 +1,6 @@
 """Geometry and wiring of the generated patches. Text size is estimated, not rendered by Max."""
 import json, math, os, subprocess, sys, tempfile
+import amxd
 from gensim import translate
 
 CONTROLS = {"live.dial", "live.tab", "live.text", "textbutton", "ezadc~", "ezdac~", "toggle"}
@@ -85,3 +86,24 @@ class LayoutChecks:
             for name in self.patches + [self.name + ".gendsp"]:
                 self.assertEqual(load(name, out), load(name, self.root),
                                  f"{name} is stale or hand-edited: run tools/build_patches.py")
+
+    def test_ableton_device_is_self_contained(self):
+        with open(os.path.join(self.root, self.name + ".amxd"), "rb") as f:
+            top = amxd.unpack(f.read())["patcher"]
+        boxes = {b["box"]["id"]: b["box"] for b in top["boxes"]}
+        gen = boxes["gen"]
+        self.assertEqual(gen["text"], "gen~")
+        with open(os.path.join(self.root, self.name + ".genexpr")) as f:
+            source = f.read()
+        self.assertEqual([b["box"]["code"] for b in gen["patcher"]["boxes"] if b["box"]["maxclass"] == "codebox"], [source])
+        self.assertEqual(top["openinpresentation"], 1)
+        cords = {(tuple(l["patchline"]["source"]), tuple(l["patchline"]["destination"])) for l in top["lines"]}
+        for ch in (0, 1):
+            self.assertIn((("pin", ch), ("gen", ch)), cords)
+            self.assertIn((("gen", ch), ("pout", ch)), cords)
+
+    def test_ableton_device_matches_the_patch(self):
+        with open(os.path.join(self.root, self.name + ".amxd"), "rb") as f:
+            self.assertEqual(f.read(), amxd.pack({"patcher": load(self.name + "-m4l.maxpat", self.root)},
+                                                 {"patcher": load(self.name + ".gendsp", self.root)}),
+                             "stale: run tools/build_patches.py")

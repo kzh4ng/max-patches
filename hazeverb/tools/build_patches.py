@@ -217,3 +217,8 @@ build("hazeverb-m4l.maxpat",
       [B("pin","newobj",180,720,60,22,1,2,"plugin~",outlettype=sig),B("pout","newobj",20,760,60,22,2,2,"plugout~",outlettype=sig),
        B("l_m4l","comment",260,720,600,40,1,0,"Max for Live: paste into a blank Max Audio Effect, replacing its plugin~ and plugout~. MIDI-map the controls in Live.",linecount=2)],
       [L("pin",0,"gen",0),L("pin",1,"gen",1),L("gen",0,"pout",0),L("gen",1,"pout",1)],layout_device())
+
+import sys
+sys.path.insert(0, os.path.join(SRC, "..", "shared"))
+import amxd
+amxd.build(os.environ.get("PATCH_OUT", SRC), "hazeverb")

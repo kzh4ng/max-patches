@@ -5,9 +5,7 @@ opens as you play. Modeled on the block diagram and control descriptions in the
 Fairfield Circuitry Shallow Water manual. Unofficial, and not a circuit model.
 
 - **Max:** open `undertow.maxpat` (keep `undertow.gendsp` beside it).
-- **Ableton:** paste the contents of `undertow-m4l.maxpat` into a blank Max Audio
-  Effect in place of its `plugin~` and `plugout~`, turn on Open in Presentation in the
-  Patcher Inspector, and save with `undertow.gendsp` in the same folder.
+- **Ableton:** drag `undertow.amxd` onto an audio track. It needs no other files.
 
 ## From the manual
 

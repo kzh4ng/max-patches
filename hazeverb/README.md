@@ -3,9 +3,8 @@
 Stereo ambient reverb with a granular layer, modelled on the manual of a
 hardware ambient pedal. The algorithm is our own.
 
-Keep the files together. Open `hazeverb.maxpat` in Max, or for Ableton paste
-`hazeverb-m4l.maxpat` into a blank Max Audio Effect and save the device next to
-`hazeverb.gendsp`. Each control is described in the patch window.
+For Ableton, drag `hazeverb.amxd` onto an audio track; it needs no other files.
+For Max, open `hazeverb.maxpat` with `hazeverb.gendsp` beside it. Each control is described in the patch window.
 
 Signal path: input, haze, drift, tone (the direct signal), then pre-delay and
 reverb. Mix modes: dry/wet, send, wet send.
