@@ -34,7 +34,7 @@
      "presentation": 1,
      "presentation_rect": [
       16,
-      8,
+      6,
       220,
       30
      ]
