@@ -12,8 +12,8 @@
   "rect": [
    40,
    70,
-   1460,
-   900
+   1060,
+   660
   ],
   "boxes": [
    {
@@ -30,7 +30,14 @@
      "numoutlets": 0,
      "text": "HAZEVERB",
      "fontsize": 20,
-     "fontface": 1
+     "fontface": 1,
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      8,
+      220,
+      30
+     ]
     }
    },
    {
@@ -47,7 +54,14 @@
      "numoutlets": 0,
      "text": "A stereo ambient reverb. A note can stay close, drift out of focus, dissolve into grains or hang in the air while you play on. Your signal passes through haze (grains), drift and tone, then into the reverb. The mix mode decides how the two are blended.",
      "linecount": 3,
-     "fontsize": 12
+     "fontsize": 12,
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      36,
+      600,
+      44
+     ]
     }
    },
    {
@@ -83,7 +97,14 @@
      "parameter_enable": 1,
      "varname": "ingain",
      "annotation_name": "ingain",
-     "annotation": "Input gain, 0 to +20 dB."
+     "annotation": "Input gain, 0 to +20 dB.",
+     "presentation": 1,
+     "presentation_rect": [
+      20,
+      142,
+      56,
+      48
+     ]
     }
    },
    {
@@ -137,7 +158,14 @@
      "parameter_enable": 1,
      "varname": "pre",
      "annotation_name": "pre",
-     "annotation": "Gap between your note and the first bloom of reverb, up to 250 ms. Does not delay the direct signal."
+     "annotation": "Gap between your note and the first bloom of reverb, up to 250 ms. Does not delay the direct signal.",
+     "presentation": 1,
+     "presentation_rect": [
+      106,
+      142,
+      56,
+      48
+     ]
     }
    },
    {
@@ -191,7 +219,14 @@
      "parameter_enable": 1,
      "varname": "wet",
      "annotation_name": "wet",
-     "annotation": "REVERB. In dry/wet: direct to reverb only. In send and wet send: how much enters the reverb; existing tails keep ringing."
+     "annotation": "REVERB. In dry/wet: direct to reverb only. In send and wet send: how much enters the reverb; existing tails keep ringing.",
+     "presentation": 1,
+     "presentation_rect": [
+      192,
+      142,
+      56,
+      48
+     ]
     }
    },
    {
@@ -245,7 +280,14 @@
      "parameter_enable": 1,
      "varname": "decay",
      "annotation_name": "decay",
-     "annotation": "How long the space remembers, about 0.4 to 40 s."
+     "annotation": "How long the space remembers, about 0.4 to 40 s.",
+     "presentation": 1,
+     "presentation_rect": [
+      278,
+      142,
+      56,
+      48
+     ]
     }
    },
    {
@@ -299,7 +341,14 @@
      "parameter_enable": 1,
      "varname": "drift",
      "annotation_name": "drift",
-     "annotation": "Tape-like pitch movement on your signal and the tail. Off when fully down. Feels different in each character."
+     "annotation": "Tape-like pitch movement on your signal and the tail. Off when fully down. Feels different in each character.",
+     "presentation": 1,
+     "presentation_rect": [
+      364,
+      142,
+      56,
+      48
+     ]
     }
    },
    {
@@ -353,7 +402,14 @@
      "parameter_enable": 1,
      "varname": "tone",
      "annotation_name": "tone",
-     "annotation": "Neutral at centre. Left: a low-pass gate follows your playing; fully left fades out playing and haze while the tail rings on. Right: cuts some lows."
+     "annotation": "Neutral at centre. Left: a low-pass gate follows your playing; fully left fades out playing and haze while the tail rings on. Right: cuts some lows.",
+     "presentation": 1,
+     "presentation_rect": [
+      450,
+      142,
+      56,
+      48
+     ]
     }
    },
    {
@@ -407,7 +463,14 @@
      "parameter_enable": 1,
      "varname": "volume",
      "annotation_name": "volume",
-     "annotation": "Final output level. Not stored in the preset."
+     "annotation": "Final output level. Not stored in the preset.",
+     "presentation": 1,
+     "presentation_rect": [
+      536,
+      142,
+      56,
+      48
+     ]
     }
    },
    {
@@ -440,7 +503,14 @@
      ],
      "numinlets": 1,
      "numoutlets": 0,
-     "text": "character"
+     "text": "character",
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      202,
+      64,
+      20
+     ]
     }
    },
    {
@@ -482,7 +552,14 @@
      "parameter_enable": 1,
      "varname": "character",
      "annotation_name": "character",
-     "annotation": "sunset: soft glow. night: overlapping, blurred. desert: immediate attack. ocean: broad and fluid."
+     "annotation": "sunset: soft glow. night: overlapping, blurred. desert: immediate attack. ocean: broad and fluid.",
+     "presentation": 1,
+     "presentation_rect": [
+      90,
+      200,
+      300,
+      24
+     ]
     }
    },
    {
@@ -497,7 +574,14 @@
      ],
      "numinlets": 1,
      "numoutlets": 0,
-     "text": "haze"
+     "text": "haze",
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      232,
+      64,
+      20
+     ]
     }
    },
    {
@@ -540,7 +624,14 @@
      "parameter_enable": 1,
      "varname": "hazesel",
      "annotation_name": "haze",
-     "annotation": "Granular layer. off, low and medium add grains, high pushes them forward, full is grains only with your clean signal muted."
+     "annotation": "Granular layer. off, low and medium add grains, high pushes them forward, full is grains only with your clean signal muted.",
+     "presentation": 1,
+     "presentation_rect": [
+      90,
+      230,
+      360,
+      24
+     ]
     }
    },
    {
@@ -649,7 +740,14 @@
      "parameter_enable": 1,
      "varname": "freeze",
      "annotation_name": "freeze",
-     "annotation": "freeze: holds the tail. New notes stay audible but do not enter it. Turns infinite off."
+     "annotation": "freeze: holds the tail. New notes stay audible but do not enter it. Turns infinite off.",
+     "presentation": 1,
+     "presentation_rect": [
+      20,
+      290,
+      112,
+      26
+     ]
     }
    },
    {
@@ -689,7 +787,14 @@
      "parameter_enable": 1,
      "varname": "infinite",
      "annotation_name": "infinite",
-     "annotation": "infinite: the tail sustains and new notes build into it. Overrides decay. Turns freeze off."
+     "annotation": "infinite: the tail sustains and new notes build into it. Overrides decay. Turns freeze off.",
+     "presentation": 1,
+     "presentation_rect": [
+      140,
+      290,
+      112,
+      26
+     ]
     }
    },
    {
@@ -729,7 +834,14 @@
      "parameter_enable": 1,
      "varname": "hazefreeze",
      "annotation_name": "hazefreeze",
-     "annotation": "grain freeze: holds the grain memory while everything else stays live."
+     "annotation": "grain freeze: holds the grain memory while everything else stays live.",
+     "presentation": 1,
+     "presentation_rect": [
+      260,
+      290,
+      112,
+      26
+     ]
     }
    },
    {
@@ -769,7 +881,14 @@
      "parameter_enable": 1,
      "varname": "preset",
      "annotation_name": "preset",
-     "annotation": "preset: glides to the saved sound over 1 s, and back again."
+     "annotation": "preset: glides to the saved sound over 1 s, and back again.",
+     "presentation": 1,
+     "presentation_rect": [
+      20,
+      362,
+      100,
+      26
+     ]
     }
    },
    {
@@ -919,7 +1038,14 @@
      ],
      "text": "save preset",
      "annotation_name": "save",
-     "annotation": "save preset: stores pre, reverb, decay, drift, tone, haze and character."
+     "annotation": "save preset: stores pre, reverb, decay, drift, tone, haze and character.",
+     "presentation": 1,
+     "presentation_rect": [
+      128,
+      362,
+      100,
+      26
+     ]
     }
    },
    {
@@ -941,7 +1067,14 @@
      ],
      "text": "release all",
      "annotation_name": "release",
-     "annotation": "release all: turns every hold off."
+     "annotation": "release all: turns every hold off.",
+     "presentation": 1,
+     "presentation_rect": [
+      400,
+      290,
+      110,
+      26
+     ]
     }
    },
    {
@@ -1071,7 +1204,14 @@
      "parameter_enable": 1,
      "varname": "mixmode",
      "annotation_name": "mixmode",
-     "annotation": "Mix mode: dry/wet for inserts, send keeps the direct level, wet send is for aux sends."
+     "annotation": "Mix mode: dry/wet for inserts, send keeps the direct level, wet send is for aux sends.",
+     "presentation": 1,
+     "presentation_rect": [
+      20,
+      554,
+      230,
+      24
+     ]
     }
    },
    {
@@ -1112,7 +1252,14 @@
      "parameter_enable": 1,
      "varname": "iomode",
      "annotation_name": "iomode",
-     "annotation": "Routing: mono in/out, mono in with stereo out, or stereo."
+     "annotation": "Routing: mono in/out, mono in with stereo out, or stereo.",
+     "presentation": 1,
+     "presentation_rect": [
+      262,
+      554,
+      290,
+      24
+     ]
     }
    },
    {
@@ -1152,7 +1299,14 @@
      "parameter_enable": 1,
      "varname": "fxbypass",
      "annotation_name": "fxbypass",
-     "annotation": "bypass: your clean input passes through."
+     "annotation": "bypass: your clean input passes through.",
+     "presentation": 1,
+     "presentation_rect": [
+      20,
+      586,
+      100,
+      24
+     ]
     }
    },
    {
@@ -1192,7 +1346,14 @@
      "parameter_enable": 1,
      "varname": "trails",
      "annotation_name": "trails",
-     "annotation": "trails: on lets the tail ring out in bypass, off cuts it."
+     "annotation": "trails: on lets the tail ring out in bypass, off cuts it.",
+     "presentation": 1,
+     "presentation_rect": [
+      128,
+      586,
+      100,
+      24
+     ]
     }
    },
    {
@@ -1315,7 +1476,14 @@
      "parameter_enable": 1,
      "varname": "morph",
      "annotation_name": "morph",
-     "annotation": "Expression: sweeps from the current controls to the saved preset."
+     "annotation": "Expression: sweeps from the current controls to the saved preset.",
+     "presentation": 1,
+     "presentation_rect": [
+      250,
+      350,
+      56,
+      48
+     ]
     }
    },
    {
@@ -1338,21 +1506,6 @@
    },
    {
     "box": {
-     "id": "lb_morph",
-     "maxclass": "comment",
-     "patching_rect": [
-      76,
-      525,
-      70,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "morph"
-    }
-   },
-   {
-    "box": {
      "id": "bpre",
      "maxclass": "live.dial",
      "patching_rect": [
@@ -1370,7 +1523,7 @@
      "saved_attribute_attributes": {
       "valueof": {
        "parameter_longname": "bpre",
-       "parameter_shortname": "bpre",
+       "parameter_shortname": "pre",
        "parameter_initial_enable": 1,
        "parameter_type": 0,
        "parameter_mmin": 0.0,
@@ -1382,7 +1535,14 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bpre"
+     "varname": "bpre",
+     "presentation": 1,
+     "presentation_rect": [
+      20,
+      406,
+      56,
+      48
+     ]
     }
    },
    {
@@ -1405,21 +1565,6 @@
    },
    {
     "box": {
-     "id": "lb_bpre",
-     "maxclass": "comment",
-     "patching_rect": [
-      206,
-      525,
-      70,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "pre"
-    }
-   },
-   {
-    "box": {
      "id": "bwet",
      "maxclass": "live.dial",
      "patching_rect": [
@@ -1437,7 +1582,7 @@
      "saved_attribute_attributes": {
       "valueof": {
        "parameter_longname": "bwet",
-       "parameter_shortname": "bwet",
+       "parameter_shortname": "reverb",
        "parameter_initial_enable": 1,
        "parameter_type": 0,
        "parameter_mmin": 0.0,
@@ -1449,7 +1594,14 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bwet"
+     "varname": "bwet",
+     "presentation": 1,
+     "presentation_rect": [
+      106,
+      406,
+      56,
+      48
+     ]
     }
    },
    {
@@ -1472,21 +1624,6 @@
    },
    {
     "box": {
-     "id": "lb_bwet",
-     "maxclass": "comment",
-     "patching_rect": [
-      336,
-      525,
-      70,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "reverb"
-    }
-   },
-   {
-    "box": {
      "id": "bdecay",
      "maxclass": "live.dial",
      "patching_rect": [
@@ -1504,7 +1641,7 @@
      "saved_attribute_attributes": {
       "valueof": {
        "parameter_longname": "bdecay",
-       "parameter_shortname": "bdecay",
+       "parameter_shortname": "decay",
        "parameter_initial_enable": 1,
        "parameter_type": 0,
        "parameter_mmin": 0.0,
@@ -1516,7 +1653,14 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bdecay"
+     "varname": "bdecay",
+     "presentation": 1,
+     "presentation_rect": [
+      192,
+      406,
+      56,
+      48
+     ]
     }
    },
    {
@@ -1539,21 +1683,6 @@
    },
    {
     "box": {
-     "id": "lb_bdecay",
-     "maxclass": "comment",
-     "patching_rect": [
-      466,
-      525,
-      70,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "decay"
-    }
-   },
-   {
-    "box": {
      "id": "bdrift",
      "maxclass": "live.dial",
      "patching_rect": [
@@ -1571,7 +1700,7 @@
      "saved_attribute_attributes": {
       "valueof": {
        "parameter_longname": "bdrift",
-       "parameter_shortname": "bdrift",
+       "parameter_shortname": "drift",
        "parameter_initial_enable": 1,
        "parameter_type": 0,
        "parameter_mmin": 0.0,
@@ -1583,7 +1712,14 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bdrift"
+     "varname": "bdrift",
+     "presentation": 1,
+     "presentation_rect": [
+      278,
+      406,
+      56,
+      48
+     ]
     }
    },
    {
@@ -1606,21 +1742,6 @@
    },
    {
     "box": {
-     "id": "lb_bdrift",
-     "maxclass": "comment",
-     "patching_rect": [
-      596,
-      525,
-      70,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "drift"
-    }
-   },
-   {
-    "box": {
      "id": "btone",
      "maxclass": "live.dial",
      "patching_rect": [
@@ -1638,7 +1759,7 @@
      "saved_attribute_attributes": {
       "valueof": {
        "parameter_longname": "btone",
-       "parameter_shortname": "btone",
+       "parameter_shortname": "tone",
        "parameter_initial_enable": 1,
        "parameter_type": 0,
        "parameter_mmin": 0.0,
@@ -1650,7 +1771,14 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "btone"
+     "varname": "btone",
+     "presentation": 1,
+     "presentation_rect": [
+      364,
+      406,
+      56,
+      48
+     ]
     }
    },
    {
@@ -1673,21 +1801,6 @@
    },
    {
     "box": {
-     "id": "lb_btone",
-     "maxclass": "comment",
-     "patching_rect": [
-      726,
-      525,
-      70,
-      22
-     ],
-     "numinlets": 1,
-     "numoutlets": 0,
-     "text": "tone"
-    }
-   },
-   {
-    "box": {
      "id": "l_bchar",
      "maxclass": "comment",
      "patching_rect": [
@@ -1698,7 +1811,14 @@
      ],
      "numinlets": 1,
      "numoutlets": 0,
-     "text": "character"
+     "text": "character",
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      466,
+      64,
+      20
+     ]
     }
    },
    {
@@ -1738,7 +1858,14 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bcharacter"
+     "varname": "bcharacter",
+     "presentation": 1,
+     "presentation_rect": [
+      90,
+      464,
+      300,
+      24
+     ]
     }
    },
    {
@@ -1753,7 +1880,14 @@
      ],
      "numinlets": 1,
      "numoutlets": 0,
-     "text": "haze"
+     "text": "haze",
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      496,
+      64,
+      20
+     ]
     }
    },
    {
@@ -1794,7 +1928,14 @@
       }
      },
      "parameter_enable": 1,
-     "varname": "bhazesel"
+     "varname": "bhazesel",
+     "presentation": 1,
+     "presentation_rect": [
+      90,
+      494,
+      360,
+      24
+     ]
     }
    },
    {
@@ -2010,7 +2151,14 @@
      "numoutlets": 0,
      "text": "PARAMETERS",
      "fontface": 1,
-     "fontsize": 13
+     "fontsize": 13,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      8,
+      380,
+      20
+     ]
     }
    },
    {
@@ -2027,7 +2175,14 @@
      "numoutlets": 0,
      "text": "input: Input gain, 0 to +20 dB.",
      "linecount": 1,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      34,
+      390,
+      19
+     ]
     }
    },
    {
@@ -2044,7 +2199,14 @@
      "numoutlets": 0,
      "text": "pre: Gap between your note and the first bloom of reverb, up to 250 ms. Does not delay the direct signal.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      59,
+      390,
+      34
+     ]
     }
    },
    {
@@ -2061,7 +2223,14 @@
      "numoutlets": 0,
      "text": "reverb: REVERB. In dry/wet: direct to reverb only. In send and wet send: how much enters the reverb; existing tails keep ringing.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      99,
+      390,
+      49
+     ]
     }
    },
    {
@@ -2078,7 +2247,14 @@
      "numoutlets": 0,
      "text": "decay: How long the space remembers, about 0.4 to 40 s.",
      "linecount": 1,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      154,
+      390,
+      19
+     ]
     }
    },
    {
@@ -2095,7 +2271,14 @@
      "numoutlets": 0,
      "text": "drift: Tape-like pitch movement on your signal and the tail. Off when fully down. Feels different in each character.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      179,
+      390,
+      34
+     ]
     }
    },
    {
@@ -2112,7 +2295,14 @@
      "numoutlets": 0,
      "text": "tone: Neutral at centre. Left: a low-pass gate follows your playing; fully left fades out playing and haze while the tail rings on. Right: cuts some lows.",
      "linecount": 3,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      219,
+      390,
+      49
+     ]
     }
    },
    {
@@ -2129,7 +2319,14 @@
      "numoutlets": 0,
      "text": "volume: Final output level. Not stored in the preset.",
      "linecount": 1,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      274,
+      390,
+      19
+     ]
     }
    },
    {
@@ -2146,7 +2343,14 @@
      "numoutlets": 0,
      "text": "sunset: soft glow. night: overlapping, blurred. desert: immediate attack. ocean: broad and fluid.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      299,
+      390,
+      34
+     ]
     }
    },
    {
@@ -2163,7 +2367,14 @@
      "numoutlets": 0,
      "text": "haze: Granular layer. off, low and medium add grains, high pushes them forward, full is grains only with your clean signal muted.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      339,
+      390,
+      49
+     ]
     }
    },
    {
@@ -2180,7 +2391,14 @@
      "numoutlets": 0,
      "text": "freeze: holds the tail. New notes stay audible but do not enter it. Turns infinite off.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      394,
+      390,
+      34
+     ]
     }
    },
    {
@@ -2197,7 +2415,14 @@
      "numoutlets": 0,
      "text": "infinite: the tail sustains and new notes build into it. Overrides decay. Turns freeze off.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      434,
+      390,
+      34
+     ]
     }
    },
    {
@@ -2214,7 +2439,14 @@
      "numoutlets": 0,
      "text": "grain freeze: holds the grain memory while everything else stays live.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      474,
+      390,
+      34
+     ]
     }
    },
    {
@@ -2231,7 +2463,14 @@
      "numoutlets": 0,
      "text": "preset: glides to the saved sound over 1 s, and back again.",
      "linecount": 1,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      514,
+      390,
+      19
+     ]
     }
    },
    {
@@ -2248,7 +2487,14 @@
      "numoutlets": 0,
      "text": "save preset: stores pre, reverb, decay, drift, tone, haze and character.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      539,
+      390,
+      34
+     ]
     }
    },
    {
@@ -2265,7 +2511,14 @@
      "numoutlets": 0,
      "text": "release all: turns every hold off.",
      "linecount": 1,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      579,
+      390,
+      19
+     ]
     }
    },
    {
@@ -2282,7 +2535,14 @@
      "numoutlets": 0,
      "text": "Mix mode: dry/wet for inserts, send keeps the direct level, wet send is for aux sends.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      604,
+      390,
+      34
+     ]
     }
    },
    {
@@ -2299,7 +2559,14 @@
      "numoutlets": 0,
      "text": "Routing: mono in/out, mono in with stereo out, or stereo.",
      "linecount": 1,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      644,
+      390,
+      19
+     ]
     }
    },
    {
@@ -2316,7 +2583,14 @@
      "numoutlets": 0,
      "text": "bypass: your clean input passes through.",
      "linecount": 1,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      669,
+      390,
+      19
+     ]
     }
    },
    {
@@ -2333,7 +2607,14 @@
      "numoutlets": 0,
      "text": "trails: on lets the tail ring out in bypass, off cuts it.",
      "linecount": 1,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      694,
+      390,
+      19
+     ]
     }
    },
    {
@@ -2350,7 +2631,14 @@
      "numoutlets": 0,
      "text": "morph: Expression: sweeps from the current controls to the saved preset.",
      "linecount": 2,
-     "fontsize": 11
+     "fontsize": 11,
+     "presentation": 1,
+     "presentation_rect": [
+      650,
+      719,
+      390,
+      34
+     ]
     }
    },
    {
@@ -2368,6 +2656,13 @@
      "outlettype": [
       "signal",
       "signal"
+     ],
+     "presentation": 1,
+     "presentation_rect": [
+      64,
+      80,
+      30,
+      30
      ]
     }
    },
@@ -2386,7 +2681,14 @@
      "outlettype": [
       ""
      ],
-     "text": "open"
+     "text": "open",
+     "presentation": 1,
+     "presentation_rect": [
+      190,
+      84,
+      44,
+      22
+     ]
     }
    },
    {
@@ -2404,7 +2706,14 @@
      "outlettype": [
       ""
      ],
-     "text": "loop 1"
+     "text": "loop 1",
+     "presentation": 1,
+     "presentation_rect": [
+      238,
+      84,
+      52,
+      22
+     ]
     }
    },
    {
@@ -2421,6 +2730,13 @@
      "numoutlets": 1,
      "outlettype": [
       ""
+     ],
+     "presentation": 1,
+     "presentation_rect": [
+      294,
+      83,
+      24,
+      24
      ]
     }
    },
@@ -2455,7 +2771,14 @@
       45
      ],
      "numinlets": 2,
-     "numoutlets": 0
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      102,
+      80,
+      30,
+      30
+     ]
     }
    },
    {
@@ -2987,6 +3310,150 @@
       ""
      ],
      "text": "prepend invol"
+    }
+   },
+   {
+    "box": {
+     "id": "h_sound",
+     "maxclass": "comment",
+     "patching_rect": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "SOUND",
+     "fontface": 1,
+     "hidden": 1,
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      120,
+      200,
+      20
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "h_hold",
+     "maxclass": "comment",
+     "patching_rect": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "HOLD",
+     "fontface": 1,
+     "hidden": 1,
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      268,
+      200,
+      20
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "h_preset",
+     "maxclass": "comment",
+     "patching_rect": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "SAVED PRESET (morph moves toward it)",
+     "fontface": 1,
+     "hidden": 1,
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      328,
+      300,
+      20
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "h_setup",
+     "maxclass": "comment",
+     "patching_rect": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "SETUP",
+     "fontface": 1,
+     "hidden": 1,
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      532,
+      200,
+      20
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "l_audio",
+     "maxclass": "comment",
+     "patching_rect": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "audio",
+     "fontface": 1,
+     "hidden": 1,
+     "presentation": 1,
+     "presentation_rect": [
+      16,
+      84,
+      44,
+      20
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "l_file",
+     "maxclass": "comment",
+     "patching_rect": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "numinlets": 1,
+     "numoutlets": 0,
+     "text": "file",
+     "fontface": 1,
+     "hidden": 1,
+     "presentation": 1,
+     "presentation_rect": [
+      156,
+      84,
+      30,
+      20
+     ]
     }
    }
   ],
@@ -4443,6 +4910,7 @@
      ]
     }
    }
-  ]
+  ],
+  "openinpresentation": 1
  }
 }
